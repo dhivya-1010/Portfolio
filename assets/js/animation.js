@@ -50,48 +50,46 @@
   }
 
   // =======================
-  // 1. MATRIX-RAIN COLUMNS
+  // 1. SPIRAL TORNADO PARTICLES
   // =======================
-  const rainCols = isMobile ? 18 : 36;
-  const rainRows = isMobile ? 14 : 24;
-  const rain = {
-    cols: [],
-    total: 0,
-  };
-  const rainGeoArr = [];
-  const rainMatArr = [];
-  const rainPointsArr = [];
-  const rainSpanX = isMobile ? 16 : 26; // spread wider left-right
-  for (let c = 0; c < rainCols; c++) {
-    const n = rainRows;
-    const pos = new Float32Array(n * 3);
-    const speed = new Float32Array(n);
-    const headY = Math.random() * 12 - 6;
-    for (let r = 0; r < n; r++) {
-      const y = headY - r * 0.42;
-      pos[r * 3] = (c / rainCols - 0.5) * rainSpanX;
-      pos[r * 3 + 1] = y;
-      pos[r * 3 + 2] = -6 - Math.random() * 3;
-      speed[r] = 0.8 + Math.random() * 1.6;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const mat = new THREE.PointsMaterial({
-      color: c % 2 === 0 ? cyan : darkCyan,
-      size: 0.09,
-      transparent: true,
-      opacity: 0.5,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const pts = new THREE.Points(geo, mat);
-    scene.add(pts);
-    rainGeoArr.push(geo);
-    rainMatArr.push(mat);
-    rainPointsArr.push(pts);
-    rain.total += n;
-    rain.cols.push({ speedArr: speed, headY, offset: Math.random() * 100 });
+  // Particles orbit a central vortex and are attracted inwards in a
+  // spiral — like a glowing tornado, instead of falling rain.
+  const tornadoCenter = new THREE.Vector3(
+    isMobile ? 0 : 3.2,
+    isMobile ? 0 : 0.6,
+    -3.5,
+  );
+  const tornadoCount = isMobile ? 900 : 2200;
+  const tornadoRadius = isMobile ? 8 : 12;
+  const tornadoHeight = isMobile ? 9 : 14;
+
+  // per-particle state: [radius, angle, y, angularSpeed]
+  const torData = new Float32Array(tornadoCount * 4);
+  const torPos = new Float32Array(tornadoCount * 3);
+  for (let i = 0; i < tornadoCount; i++) {
+    const r = 0.6 + Math.random() * tornadoRadius;
+    const theta = Math.random() * Math.PI * 2;
+    const y = (Math.random() - 0.5) * tornadoHeight;
+    torData[i * 4] = r;
+    torData[i * 4 + 1] = theta;
+    torData[i * 4 + 2] = y;
+    torData[i * 4 + 3] = 0.5 + Math.random() * 1.4; // orbit speed
+    torPos[i * 3] = tornadoCenter.x + Math.cos(theta) * r;
+    torPos[i * 3 + 1] = tornadoCenter.y + y;
+    torPos[i * 3 + 2] = tornadoCenter.z + Math.sin(theta) * r;
   }
+  const torGeo = new THREE.BufferGeometry();
+  torGeo.setAttribute("position", new THREE.BufferAttribute(torPos, 3));
+  const torMat = new THREE.PointsMaterial({
+    color: cyan,
+    size: isMobile ? 0.07 : 0.085,
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const tornado = new THREE.Points(torGeo, torMat);
+  scene.add(tornado);
 
   // ============================
   // 2. FALLING CODE WORD SPRITES
