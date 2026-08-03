@@ -31,10 +31,10 @@
   );
   camera.position.set(0, 0, 7);
 
-  // ---- Theme colors ----
-  const cyan = new THREE.Color("#12e2ff");
-  const darkCyan = new THREE.Color("#0a8a9e");
-  const white = new THREE.Color("#eef4ff");
+  // ---- Theme colors (black & white monochrome) ----
+  const cyan = new THREE.Color("#ffffff");
+  const darkCyan = new THREE.Color("#8a8a8a");
+  const white = new THREE.Color("#ffffff");
 
   // ---- Helpers ----
   function box(w, h, d, color, opacity) {
@@ -119,7 +119,7 @@
     g.font = "700 52px 'JetBrains Mono', monospace";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.shadowColor = "#12e2ff";
+    g.shadowColor = "#ffffff";
     g.shadowBlur = 22;
     g.fillStyle = "rgba(18,226,255,.9)";
     g.fillText(text, 128, 48);
