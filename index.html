@@ -1,659 +1,1441 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="google-site-verification" content="r9-Tng6imX-Y8IeLOgYhemRAdRCQzkI_OwVEjdzx3zA" />
-  <meta name="keywords"
-      content="Dhivya V, Dhivya V portfolio, aspiring engineer, DSA, competitive programming, robotics, ROS2, AI ML, machine learning, computer vision, web development, content writing, freelancer, IGNUS A3D, NEC IIT Bombay finalist,SECE, Dhivya SECE, Dhivya V SECE" />
-      
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="google-site-verification"
+      content="r9-Tng6imX-Y8IeLOgYhemRAdRCQzkI_OwVEjdzx3zA"
+    />
+    <meta
+      name="keywords"
+      content="Dhivya V, Dhivya V portfolio, aspiring engineer, DSA, competitive programming, robotics, ROS2, AI ML, machine learning, computer vision, web development, content writing, freelancer, IGNUS A3D, NEC IIT Bombay finalist,SECE, Dhivya SECE, Dhivya V SECE"
+    />
+    <link rel="icon" type="png" href="dhivya_portfolio_logo.jpeg" />
+    <title>DHIVYA V — Aspiring Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of DHIVYA V — Engineer, Creator, Problem Solver."
+    />
 
-  <link rel="icon" type="png" href="dhivya_portfolio_logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <title>Dhivya V</title>
-  <meta name="description" content="Portfolio of DHIVYA V" />
-  <style>
-    :root{
-      --bg:#0b0f1a;
-      --panel:#0f1524;
-      --text:#e6ecff;
-      --muted:#99a3c7;
-      --accent:#6f7dff;      /* NEC-ish electric indigo */
-      --accent-2:#00e0ff;    /* neon cyan */
-      --success:#22c55e;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-      --radius-lg: 24px;
-      --max:1200px;
-    }
+    <style>
+      :root {
+        --bg: #05070d;
+        --bg-2: #0a0e17;
+        --cyan: #12e2ff;
+        --cyan-dim: rgba(18, 226, 255, 0.12);
+        --cyan-glow: 0 0 44px rgba(18, 226, 255, 0.55);
+        --white: #ffffff;
+        --text: #eef4ff;
+        --muted: #8b96ad;
+        --border: rgba(18, 226, 255, 0.28);
+        --font-hero: "Archivo Black", "Arial Black", sans-serif;
+        --font-tech: "Space Grotesk", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
 
-    /* RESET */
-    *,*::before,*::after{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 80% -10%, rgba(0,224,255,.08), transparent), radial-gradient(900px 500px at -10% 20%, rgba(111,125,255,.12), transparent), var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; line-height:1.6}
-    img{max-width:100%;display:block}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
-    .grid{display:grid; gap:24px}
-    .pill{display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); border-radius:999px; font-size:.85rem; color:var(--muted)}
-    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.2rem; border-radius:999px; font-weight:700; border:1px solid rgba(255,255,255,.12); background:linear-gradient(135deg, rgba(111,125,255,.22), rgba(0,224,255,.22)); backdrop-filter: blur(6px); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease}
-    .btn:hover{transform:translateY(-2px); box-shadow:0 20px 40px rgba(0,224,255,.15)}
-    .btn--ghost{background:transparent}
-    .btn svg{width:18px;height:18px}
-    .badge{font-size:.8rem; color:var(--muted)}
-    .section{padding:80px 0}
-    .section h2{font-size:clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height:1.2; margin:0 0 8px}
-    .section p.lead{color:var(--muted); margin-top:0}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.10); border-radius:var(--radius); box-shadow:var(--shadow)}
-    .card--hover:hover{transform: translateY(-4px); transition:transform .2s ease}
-    .chip{display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .6rem; border-radius:999px; background:rgba(111,125,255,.15); border:1px solid rgba(111,125,255,.35); font-size:.78rem}
-    .muted{color:var(--muted)}
-    .accent{background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip:text; color:transparent}
-    .glow{position:relative}
-    .glow::after{content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; background: radial-gradient(600px 200px at 50% -20%, rgba(0,224,255,.25), transparent)}
-    .divider{height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); margin:24px 0}
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    /* NAV */
-    .nav{position:sticky; top:0; z-index:50; background:rgba(11,15,26,.6); backdrop-filter: blur(8px); border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
-    .brand{display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.4px}
-    .brand .logo{width:28px;height:28px; display:inline-grid; place-items:center; border-radius:8px; background:linear-gradient(135deg, var(--accent), var(--accent-2))}
-    .nav-links{display:flex; gap:18px}
-    .nav-links a{padding:8px 10px; border-radius:8px; color:var(--muted)}
-    .nav-links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
-    .menu-btn{display:none}
+      html {
+        scroll-behavior: smooth;
+      }
 
-    /* HERO */
-    .hero{padding:90px 0 70px}
-    .hero-wrap{display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center}
-    .hero h1{font-size:clamp(2rem,1.2rem + 3.5vw,3.5rem); line-height:1.1; margin:.2rem 0 1rem}
-    .hero .sub{color:var(--muted); font-size:1.05rem}
-    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
-    .stat{display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03)}
-    .hero-card{height:100%; padding:26px; border-radius:var(--radius-lg)}
-    .hero-visual{height:100%; display:grid; gap:12px}
-    .spark{height:14px; width:14px; border-radius:50%; background: radial-gradient(circle at 30% 30%, white, var(--accent-2) 40%, transparent 60%); filter: blur(.4px); display:inline-block}
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            1100px 700px at 85% -10%,
+            rgba(18, 226, 255, 0.1),
+            transparent
+          ),
+          radial-gradient(
+            900px 600px at -10% 15%,
+            rgba(18, 226, 255, 0.06),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font-tech);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-    /* ABOUT */
-    .about-grid{grid-template-columns: 1.1fr .9fr}
-    .skill-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
-    .skill-list .chip svg{width:14px;height:14px}
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
 
-    /* PROJECTS */
-    .projects-grid{grid-template-columns: repeat(3, 1fr)}
-    .project{padding:20px}
-    .project h3{margin:10px 0 6px; font-size:1.1rem}
-    .project .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-    .project .meta{display:flex; gap:12px; align-items:center; margin-top:10px; font-size:.9rem; color:var(--muted)}
+      ::selection {
+        background: var(--cyan);
+        color: #000;
+      }
 
-    /* EXPERIENCE */
-    .timeline{position:relative; padding-left:28px}
-    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--accent), var(--accent-2))}
-    .t-item{position:relative; padding:14px 16px 14px 18px; margin-bottom:14px}
-    .t-item::before{content:""; position:absolute; left:-4px; top:18px; width:10px; height:10px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 0 4px rgba(0,224,255,.15)}
-    .t-item h4{margin:0 0 4px}
-    .t-item .where{color:var(--muted); font-size:.92rem; margin-bottom:6px}
+      /* ---------- Canvas / 3D background ---------- */
+      #bgCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
 
-    /* RESUME */
-    .resume-cta{display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px}
-    .pdf-wrap{border:1px solid rgba(255,255,255,.1); border-radius:14px; overflow:hidden; background:#0a0f18}
-    .pdf-fallback{padding:18px; color:var(--muted); text-align:center}
-    .pdf{width:100%; height:70vh; border:0; display:block}
+      /* ---------- Utilities ---------- */
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .cyan {
+        color: var(--cyan);
+      }
+      .grid {
+        display: grid;
+        gap: 24px;
+      }
+      .center {
+        text-align: center;
+      }
 
-    /* CONTACT */
-    .contact-grid{grid-template-columns:1fr 1fr}
-    form .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03); color:var(--text)}
-    textarea{min-height:140px; resize:vertical}
-    label{font-size:.9rem; color:var(--muted)}
-    .note{font-size:.85rem; color:var(--muted)}
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(5, 7, 13, 0.7);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+      }
+      .brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+      }
+      .nav-links {
+        display: flex;
+        gap: 6px;
+      }
+      .nav-links a {
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition:
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+        background: var(--cyan-dim);
+        box-shadow: var(--cyan-glow);
+      }
+      .menu-btn {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--cyan);
+        padding: 0.5rem 0.9rem;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .mnav {
+        display: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(5, 7, 13, 0.92);
+      }
+      .mnav a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
 
-    /* FOOTER */
-    footer{padding:26px 0; color:var(--muted)}
-    .footer-grid{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
-
-    /* REVEAL ANIMS */
-    .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
-    .reveal.show{opacity:1; transform: translateY(0)}
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px){
-      .hero-wrap{grid-template-columns:1fr}
-      .about-grid, .projects-grid, .contact-grid{grid-template-columns:1fr}
-      .projects-grid{grid-template-columns:1fr 1fr}
-    }
-    @media (max-width: 640px){
-      .nav-links{display:none}
-      .menu-btn{display:inline-flex; align-items:center; gap:.5rem; background:transparent; border:1px solid rgba(255,255,255,.12); color:var(--text); padding:.5rem .8rem; border-radius:10px}
-      .projects-grid{grid-template-columns:1fr}
-      .section{padding:64px 0}
-      .pdf{height:60vh}
-    }
-  </style>
-</head>
-<body>
-<!-- NAV -->
-<header class="nav">
-  <div class="container nav-inner">
-    <a href="#" class="brand">
-  <img src="dhivya_portfolio_logo.jpeg"
-       alt="Dhivya V Logo"
-       style="width:28px; height:28px; border-radius:8px; object-fit:cover;" />
-  <span>DHIVYA V</span>
-</a>
-
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">
-      <!-- burger icon -->
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 6h18M3 12h18M3 18h18"/>
-      </svg>
-      Menu
-    </button>
-  </div>
-  <div id="mobileNav" style="display:none; border-top:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02)">
-    <div class="container" style="display:grid; gap:8px; padding:10px 0 14px">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-wrap">
-    <div>
-      <span class="pill glow">
-        <span class="spark"></span>
-        Engineer • Creator • Problem Solver
-      </span>
-
-      <h1 class="reveal">
-        Hi, I’m <span class="accent">DHIVYA</span><br/>
-        An aspiring engineer
-      </h1>
-
-      <p class="sub reveal">
-        Turning logic into solutions from DSA and robotics to AI/ML, web development,
-        content writing, and freelance work that delivers real impact.
-      </p>
-
-      <div class="hero-cta">
-        <a href="DHIVYA V RESUME1.pdf" class="btn" aria-label="Jump to resume section">
-          <!-- download icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/>
-          </svg>
-          View Resume
-        </a>
-
-        <a href="#projects" class="btn btn--ghost">
-          <!-- bolt icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/>
-          </svg>
-          See Projects
-        </a>
-
-        <div class="stat reveal">
-          <!-- check icon -->
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 6L9 17l-5-5"/>
-          </svg>
-          <span>Available for freelance</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="card hero-card glow">
-        <div class="badge">Overview</div>
-        <div class="divider"></div>
-        <div class="grid" style="grid-template-columns:1fr 1fr">
-
-          <div>
-            <div class="muted">Tech Focus</div>
-            <div style="font-weight:800; font-size:1.6rem">DSA & MERN</div>
-          </div>
-
-          <div>
-            <div class="muted">Projects</div>
-            <div style="font-weight:800; font-size:1.6rem">5+</div>
-          </div>
-
-          <div>
-            <div class="muted">Domains</div>
-            <div class="skill-list">
-              <span class="chip">DSA</span>
-              <span class="chip">MERN</span>
-              <span class="chip">Robotics & ROS2</span>
-              <span class="chip">AI / ML</span>
-              <!-- <span class="chip">Web Dev</span> -->
-              <span class="chip">Content Writing</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="muted">Location</div>
-            <div>Coimbatore, India</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-        <!-- <div class="card hero-card" style="display:grid; place-items:center">
-          <svg viewBox="0 0 400 220" width="100%" height="140" role="img" aria-label="Decorative neon wave">
-            <defs>
-              <linearGradient id="g1" x1="0" x2="1">
-                <stop offset="0%" stop-color="var(--accent)"/>
-                <stop offset="100%" stop-color="var(--accent-2)"/>
-              </linearGradient>
-              <filter id="glow"><feGaussianBlur stdDeviation="3" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <path d="M0,140 C60,90 120,190 180,130 C240,70 300,160 360,120" stroke="url(#g1)" stroke-width="6" fill="none" filter="url(#glow)"/>
-          </svg>
-          <div class="muted" style="text-align:center">Designing with motion & subtle neon accents</div>
-        </div> -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-<section id="about" class="section">
-  <div class="container grid about-grid">
-    <div>
-      <h2 class="reveal">About Me</h2>
-      <p class="lead reveal">
-        I’m an <strong>aspiring engineer</strong> driven by curiosity and consistency, with a strong foundation in
-        problem solving, robotics, and artificial intelligence. I enjoy building systems that blend
-        logic, creativity, and real-world impact from algorithms and robots to content and code.
-      </p>
-
-      <div class="skill-list reveal">
-        <span class="chip">
-          <!-- code icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
-          </svg>
-          DSA & Competitive Programming
-        </span>
-
-        <span class="chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 12h18M3 6h18M3 18h18"/>
-          </svg>
-          Robotics & ROS2
-        </span>
-
-        <span class="chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-          AI / Machine Learning
-        </span>
-
-        <span class="chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 20V10m0 0L8 14m4-4l4 4"/>
-          </svg>
-          MERN
-        </span>
-      </div>
-    </div>
-    
-    <div class="card" style="padding:22px">
-      <h3 style="margin:0 0 8px">What I’m focusing on</h3>
-      <p class="muted" style="margin:0 0 12px">
-        Building strong fundamentals, solving meaningful problems, and creating work that speaks for itself.
-      </p>
-      <div class="divider"></div>
-      <ul class="muted" style="margin:0; padding-left:18px">
-        <li>Improving DSA, MERN, logic building, and competitive programming consistency</li>
-        <li>Developing robotics and AI systems with real-world relevance</li>
-        <li>Creating impactful content and delivering quality freelance work</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="section">
-  <div class="container">
-    <h2 class="reveal">Projects</h2>
-    <p class="lead reveal">
-      A selection of my technical and creative work. More on my 
-      <a href="https://github.com/dhivya-1010" class="accent" target="_blank">GitHub</a>.
-    </p>
-
-    <div class="grid projects-grid">
-
-      <!-- IGNUS A3D -->
-      <article class="card project card--hover reveal">
-        <div class="badge">Featured</div>
-        <h3>IGNUS A3D – Monocular Depth Estimation</h3>
-        <p class="muted">
-          A real-time perception system that estimates depth from a single RGB camera
-          using deep learning models, aimed at enhancing robotic navigation and
-          situational awareness.
-        </p>
-        <div class="tags">
-          <span class="chip">Computer Vision</span>
-          <span class="chip">Deep Learning</span>
-          <span class="chip">MiDaS</span>
-          <span class="chip">Python</span>
-        </div>
-        <div class="meta">
-          <a href="https://medium.com/@dhivya.writess/ignus-a3d-our-journey-into-monocular-depth-estimation-using-a-single-rgb-camera-24fb824897fe" class="accent">Project Details</a> ·
-          <a href="https://github.com/dhivya-1010/MonocularDepth.git" class="accent">Source</a>
-        </div>
-      </article>
-
-      <!-- GRINDMAP PROJECT -->
-<article class="card project card--hover reveal">
-  <div class="badge">Web App</div>
-  <h3>GrindMap</h3>
-  <p class="muted">
-    Built a productivity-focused web application to track coding progress across multiple platforms.
-    Implemented features like activity tracking, streak monitoring, and performance insights.
-    Designed an interactive and responsive UI using React with modular components.
-  </p>
-  <div class="tags">
-    <span class="chip">React</span>
-    <span class="chip">JavaScript</span>
-    <span class="chip">UI/UX</span>
-    <span class="chip">Frontend</span>
-  </div>
-  <div class="meta">
-    <a href="https://grindmap-v2.vercel.app/" class="accent">Live</a>
-    <!-- <a href="#" class="accent">Source</a> -->
-  </div>
-</article>
-
-      <!-- ROVER PROJECT -->
-      <article class="card project card--hover reveal">
-        <div class="badge">Robotics</div>
-        <h3>Autonomous Rover Project</h3>
-        <p class="muted">
-          Designed and developed a rover system focusing on movement control,
-          sensor integration, and robotic workflows using ROS2 concepts.
-        </p>
-        <div class="tags">
-          <span class="chip">Robotics</span>
-          <span class="chip">ROS2</span>
-          <span class="chip">Sensors</span>
-          <span class="chip">Python</span>
-        </div>
-        <div class="meta">
-          <a href="https://www.linkedin.com/posts/dhivya-v-085313314_neuroxiilabs-caterpillarinc-autonomy-ugcPost-7413483288369111040-9NUK?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE_HyaUBMV1xv0Q-doJe4cWiKJzR3LbewH0" class="accent">Outcomes</a>
-          <!-- <a href="#" class="accent">Source</a> -->
-        </div>
-      </article>
-
-      <!-- AI / CV PROJECT -->
-      <article class="card project card--hover reveal">
-        <div class="badge">AI / ML</div>
-        <h3>Silexa - Hand Gesture Recognition System</h3>
-        <p class="muted">
-          A computer vision based hand gesture recognition system using CNNs,
-          capable of identifying static hand gestures from live camera input.
-        </p>
-        <div class="tags">
-          <span class="chip">Machine Learning</span>
-          <span class="chip">CNN</span>
-          <span class="chip">OpenCV</span>
-          <span class="chip">Python</span>
-        </div>
-        <div class="meta">
-          <a href="#" class="accent">Demo</a>
-        </div>
-      </article>
-
-      <!-- LIMITED EDITION BOOK -->
-      <article class="card project card--hover reveal">
-        <div class="badge">Creative Writing</div>
-        <h3>"Limited Edition" – Author</h3>
-        <p class="muted">
-          Authored a book named "Limited edition" showcasing creative writing,
-          storytelling, and original thought, reflecting strong communication
-          and content creation skills.
-        </p>
-        <div class="tags">
-          <span class="chip">Content Writing</span>
-          <span class="chip">Storytelling</span>
-          <span class="chip">Creative Work</span>
-        </div>
-        <div class="meta">
-          <a href="https://medium.com/@dhivya.writess/limited-edition-first-year-first-book-forever-special-35f48323093d" class="accent">About the Book</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-  <!-- EXPERIENCE -->
-<section id="experience" class="section">
-  <div class="container">
-    <h2 class="reveal">Experience</h2>
-    <p class="lead reveal">A quick timeline of my learning journey, hands-on work, and skill development.</p>
-    <div class="timeline">
-
-      <div class="card t-item reveal">
-        <h4>DSA & Competitive Programming Learner</h4>
-        <div class="where">Self-Driven Practice • 2022 - Present</div>
-        <ul class="muted">
-          <li>Consistently practicing Data Structures and Algorithms using Python and C++.</li>
-          <li>Solving problems on competitive platforms to strengthen logic and efficiency.</li>
-          <li>Focused on optimizing solutions with better time and space complexity.</li>
-        </ul>
-      </div>
-
-      <div class="card t-item reveal">
-        <h4>Robotics & ROS2 Enthusiast</h4>
-        <div class="where">Academic & Project-Based Learning • 2023 - Present</div>
-        <ul class="muted">
-          <li>Worked with robotics fundamentals and ROS2 for building modular robotic systems.</li>
-          <li>Explored perception, sensor integration, and basic control workflows.</li>
-          <li>Developed strong debugging skills and system-level thinking.</li>
-        </ul>
-      </div>
-
-      <div class="card t-item reveal">
-        <h4>AI / ML & Computer Vision Developer</h4>
-        <div class="where">Projects & Experiments • 2023 - Present</div>
-        <ul class="muted">
-          <li>Built AI/ML and computer vision projects using CNNs and OpenCV.</li>
-          <li>Handled data preprocessing, model training, and accuracy improvement.</li>
-          <li>Applied ML techniques to solve real-world and academic problem statements.</li>
-        </ul>
-      </div>
-
-      <div class="card t-item reveal">
-        <h4>Web Development Learner</h4>
-        <div class="where">Personal & Academic Projects • 2022 - Present</div>
-        <ul class="muted">
-          <li>Built responsive websites using HTML, CSS, and JavaScript.</li>
-          <li>Focused on clean UI, usability, and basic performance optimization.</li>
-          <li>Integrated web projects with backend logic and APIs where required.</li>
-        </ul>
-      </div>
-
-      <div class="card t-item reveal">
-        <h4>Content Writer & Freelancer</h4>
-        <div class="where">Independent Work • 2021 - Present</div>
-        <ul class="muted">
-          <li>Created technical and non-technical content with a strong storytelling approach.</li>
-          <li>Worked with clients on freelance projects, handling communication and deadlines.</li>
-          <li>Improved adaptability, consistency, and client-facing skills.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-  <!-- RESUME -->
-  <section id="resume" class="section">
-    <div class="container">
-      <h2 class="reveal">Resume</h2>
-      <p class="lead reveal">Preview below or use the download button.</p>
-      <div class="resume-cta reveal">
-        <a class="btn" href="DHIVYA V RESUME1.pdf" download>
-          <!-- download icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          Download PDF
-        </a>
-        <a class="btn btn--ghost" href="#contact">
-          <!-- mail icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM22 6l-10 7L2 6"/></svg>
-          Contact Me
-        </a>
-      </div>
-      <div class="pdf-wrap reveal">
-        <!-- Try iframe first; object as graceful fallback text -->
-        <iframe class="pdf" src="DHIVYA V RESUME1.pdf" title="Resume preview"></iframe>
-        <div class="pdf-fallback">
-          If the PDF doesn’t load, <a class="accent" href="DHIVYA V RESUME1.pdf" target="_blank" rel="noopener">open it in a new tab</a>.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="container contact-grid grid">
-      <div>
-        <h2 class="reveal">Let’s work together</h2>
-        <p class="lead reveal">Tell me about your project, timeline, and goals. I usually reply within 24 hours.</p>
-        <div class="card" style="padding:20px">
-          <div class="muted">Email</div>
-          <div style="font-weight:700">dhivya.writess@gmail.com</div>
-          <div class="divider"></div>
-          <div class="muted">Social</div>
-          <a class="chip" href="https://medium.com/@dhivya.writess" target="_blank" aria-label="Medium">
-  <!-- Medium icon -->
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M4.37 6.36c.03-.32-.08-.64-.3-.88L2.3 3.4v-.5h5.48l4.24 9.3 3.73-9.3h5.22v.5l-1.5 1.44c-.13.1-.2.27-.17.44v12.06c-.03.17.04.34.17.44l1.46 1.44v.5h-7.36v-.5l1.52-1.48c.15-.15.15-.2.15-.44V7.56l-4.22 10.7h-.57L5.42 7.56v8.96c-.04.28.05.56.25.76l1.98 2.4v.5H2.05v-.5l1.98-2.4c.19-.2.28-.48.24-.76z"/>
-  </svg>
-  Medium
-</a>
-
-
-<a class="chip" href="https://github.com/dhivya-1010" target="_blank" aria-label="GitHub">
-  <!-- GitHub icon -->
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.6-.7 1.6-.7.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>
-  </svg>
-  GitHub
-</a>
-
-<a class="chip" href="https://www.linkedin.com/in/dhivya-v-085313314/" target="_blank" aria-label="LinkedIn">
-  <!-- LinkedIn icon -->
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h4v12H3zM9 8.98h3.8v1.6h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.6 4.7 6v6.2h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9z"/>
-  </svg>
-  LinkedIn
-</a>
-
-            <!-- <a class="chip" href="#" aria-label="Twitter">Twitter</a> -->
-          </div>
-          <div class="divider"></div>
-          <!-- <p class="note">This form is static. Hook it to Netlify Forms, Formspree, or your backend to receive submissions.</p> -->
-        </div>
-      </div>
-      <!-- <div>
-        <form class="card" style="padding:20px" onsubmit="event.preventDefault(); alert('Thanks! This demo form is not wired to a backend yet.');">
-          <div class="row">
-            <div>
-              <label for="name">Name</label>
-              <input id="name" name="name" placeholder="Your name" required /> -->
-            <!-- </div>
-            <div>
-              <label for="email">Email</label>
-              <input id="email" type="email" name="email" placeholder="Your email" required />
-            </div>
-          </div>
-          <div style="margin-top:12px">
-            <label for="subject">Subject</label>
-            <input id="subject" name="subject" placeholder="Project inquiry" />
-          </div>
-          <div style="margin-top:12px">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Type your message" required></textarea>
-          </div>
-          <div style="margin-top:14px; display:flex; gap:10px">
-            <button class="btn" type="submit">
-              send icon
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-              Send Message
-            </button>
-            <a class="btn btn--ghost" href="mailto:you@domain.com">Email Directly</a>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section> -->
-
-  <!-- FOOTER -->
-  <!-- <footer>
-    <div class="container footer-grid">
-      <div>© <span id="year"></span> YOUR_NAME</div>
-      <div class="muted">Built with ❤️ — NEC-inspired theme</div>
-    </div>
-  </footer> -->
-
-  <script>
-    // Mobile nav toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileNav = document.getElementById('mobileNav');
-    menuBtn?.addEventListener('click', () => {
-      const open = mobileNav.style.display === 'block';
-      mobileNav.style.display = open ? 'none' : 'block';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-    });
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click', e=>{
-        const id=a.getAttribute('href').slice(1);
-        const el=document.getElementById(id);
-        if(el){
-          e.preventDefault();
-          el.scrollIntoView({behavior:'smooth', block:'start'});
-          history.pushState(null, '', '#'+id);
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: calc(100vh - 64px);
+        display: flex;
+        align-items: center;
+        padding: 60px 0;
+        z-index: 1;
+      }
+      .hero-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(18, 226, 255, 0.05);
+        color: var(--cyan);
+        font-size: 0.82rem;
+        font-family: var(--font-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero-tag .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: var(--cyan-glow);
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
         }
-      })
-    });
-
-    // Reveal on scroll
-    const revealEls = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        if(entry.isIntersecting){
-          entry.target.classList.add('show');
-          io.unobserve(entry.target);
+        50% {
+          opacity: 0.4;
+          transform: scale(0.7);
         }
       }
-    }, {threshold:.15});
-    revealEls.forEach(el=>io.observe(el));
+      .hero h1 {
+        font-family: var(--font-hero);
+        font-weight: 400;
+        font-size: clamp(2.4rem, 1.2rem + 6.2vw, 5.6rem);
+        line-height: 0.92;
+        letter-spacing: 0.005em;
+        margin: 1.2rem 0 1.4rem;
+        text-transform: uppercase;
+      }
+      .hero h1 .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--cyan);
+        text-shadow: var(--cyan-glow);
+      }
+      .hero h1 .fill {
+        color: #fff;
+        text-shadow: 0 0 30px rgba(18, 226, 255, 0.45);
+      }
+      .hero p {
+        max-width: 520px;
+        font-size: 1.1rem;
+        color: var(--muted);
+        margin: 0 0 2rem;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: rgba(18, 226, 255, 0.08);
+        color: var(--cyan);
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--cyan-glow);
+        background: rgba(18, 226, 255, 0.15);
+      }
+      .btn--solid {
+        background: var(--cyan);
+        color: #000;
+        border-color: var(--cyan);
+        box-shadow: var(--cyan-glow);
+      }
+      .btn--solid:hover {
+        background: #5ceaff;
+      }
 
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
+      /* ---------- Section basics ---------- */
+      .section {
+        position: relative;
+        padding: 110px 0;
+        z-index: 1;
+      }
+      .sec-label {
+        font-family: var(--font-mono);
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .sec-label::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: var(--cyan);
+        box-shadow: var(--cyan-glow);
+      }
+      .sec-title {
+        font-family: var(--font-hero);
+        font-weight: 400;
+        font-size: clamp(1.9rem, 1rem + 3.4vw, 3.4rem);
+        line-height: 1;
+        text-transform: uppercase;
+        margin: 0.7rem 0 2.2rem;
+      }
+      .sec-title .outline {
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--cyan);
+      }
+      .sec-title.center {
+        text-align: center;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* ---------- Marquee ---------- */
+      .marquee {
+        position: relative;
+        overflow: hidden;
+        padding: 26px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 1;
+      }
+      .marquee-track {
+        display: flex;
+        gap: 60px;
+        white-space: nowrap;
+        width: max-content;
+        animation: marquee 22s linear infinite;
+      }
+      .marquee-stroke {
+        font-family: var(--font-hero);
+        font-size: clamp(2rem, 1rem + 4vw, 4.4rem);
+        color: transparent;
+        -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.55);
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+      .marquee-stroke .c {
+        color: transparent;
+        -webkit-text-stroke: 1.4px var(--cyan);
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- Cards / bordered boxes ---------- */
+      .card {
+        position: relative;
+        background: rgba(10, 14, 23, 0.55);
+        border: 2px solid var(--border);
+        border-radius: 22px;
+        padding: 26px;
+        backdrop-filter: blur(4px);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .card:hover {
+        border-color: var(--cyan);
+        box-shadow:
+          0 0 50px rgba(18, 226, 255, 0.18),
+          var(--cyan-glow);
+        transform: translateY(-4px);
+      }
+      .card .corner {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--cyan);
+        opacity: 0.8;
+      }
+      .card .corner.tl {
+        top: -2px;
+        left: -2px;
+        border-right: 0;
+        border-bottom: 0;
+        border-top-left-radius: 22px;
+      }
+      .card .corner.tr {
+        top: -2px;
+        right: -2px;
+        border-left: 0;
+        border-bottom: 0;
+        border-top-right-radius: 22px;
+      }
+      .card .corner.bl {
+        bottom: -2px;
+        left: -2px;
+        border-right: 0;
+        border-top: 0;
+        border-bottom-left-radius: 22px;
+      }
+      .card .corner.br {
+        bottom: -2px;
+        right: -2px;
+        border-left: 0;
+        border-top: 0;
+        border-bottom-right-radius: 22px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--cyan);
+        border: 1px solid var(--border);
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(18, 226, 255, 0.06);
+      }
+
+      /* ---------- About ---------- */
+      .about-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.42rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(18, 226, 255, 0.05);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-family: var(--font-mono);
+      }
+      .chip::before {
+        content: "▹";
+        color: var(--cyan);
+        font-size: 0.7rem;
+      }
+      .f-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .f-list li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+      }
+      .f-list li::before {
+        content: "→";
+        color: var(--cyan);
+        font-family: var(--font-mono);
+        flex-shrink: 0;
+      }
+
+      /* ---------- Projects ---------- */
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .project h3 {
+        margin: 12px 0 6px;
+        font-size: 1.15rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .project .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .project .meta {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-top: 14px;
+        font-size: 0.9rem;
+      }
+      .meta a.cyan {
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease;
+      }
+      .meta a.cyan:hover {
+        border-bottom-color: var(--cyan);
+      }
+
+      /* ---------- Experience / Accordion ---------- */
+      .acc {
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        margin-bottom: 16px;
+        background: rgba(10, 14, 23, 0.5);
+        overflow: hidden;
+      }
+      .acc-head {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        font-family: var(--font-tech);
+        font-size: 1.05rem;
+        text-align: left;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .acc-head:hover {
+        color: var(--cyan);
+      }
+      .acc-head .where {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 4px;
+        font-family: var(--font-mono);
+      }
+      .acc-head .arrow {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        color: var(--cyan);
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease;
+      }
+      .acc[open] .acc-head .arrow {
+        transform: rotate(45deg);
+        background: rgba(18, 226, 255, 0.1);
+      }
+      .acc-body {
+        padding: 0 24px 22px;
+        color: var(--muted);
+      }
+
+      /* ---------- Resume ---------- */
+      .resume-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 16px 0 24px;
+      }
+      .pdf-wrap {
+        border: 2px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        background: var(--bg-2);
+      }
+      .pdf-fallback {
+        padding: 18px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .pdf {
+        width: 100%;
+        height: 70vh;
+        border: 0;
+        display: block;
+      }
+
+      /* ---------- Contact ---------- */
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .social-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 30px 0;
+      }
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* ---------- Reveal animations ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.08s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.16s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.24s;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .projects-grid,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .section {
+          padding: 72px 0;
+        }
+        .hero {
+          min-height: auto;
+          padding: 70px 0;
+        }
+        .hero h1 {
+          font-size: clamp(2rem, 1rem + 8vw, 3.2rem);
+        }
+        .card {
+          padding: 20px;
+        }
+        .pdf {
+          height: 60vh;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <img src="dhivya_portfolio_logo.jpeg" alt="Dhivya V Logo" />
+          <span>DHIVYA V</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-expanded="false"
+          aria-controls="mnav"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          Menu
+        </button>
+      </div>
+      <div class="mnav" id="mnav" style="display: none">
+        <div class="container" style="padding: 8px 0 14px">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-tag"
+          ><span class="dot"></span> Engineer • Creator • Problem Solver</span
+        >
+        <h1 class="reveal">
+          Hi, I'm <span class="fill">DHIVYA</span><br />
+          An aspiring<br />
+          <span class="outline">engineer</span>
+        </h1>
+        <p class="reveal reveal-delay-1">
+          Turning logic into solutions — from DSA and robotics to AI/ML, web
+          development, content writing, and freelance work that delivers real
+          impact.
+        </p>
+        <div class="hero-cta reveal reveal-delay-2">
+          <a href="DHIVYA V RESUME.pdf" class="btn btn--solid" download>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="18"
+              height="18"
+            >
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+            </svg>
+            View Resume
+          </a>
+          <a href="#projects" class="btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="18"
+              height="18"
+            >
+              <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" />
+            </svg>
+            See Projects
+          </a>
+          <span class="btn btn--ghost" style="background: transparent">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            Available for freelance
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-stroke"
+          >DSA<span class="c"> ▸ </span>Robotics<span class="c"> ▸ </span>AI /
+          ML<span class="c"> ▸ </span>MERN<span class="c"> ▸ </span>Content<span
+            class="c"
+          >
+            ▸ </span
+          >Freelance<span class="c"> ▸ </span></span
+        >
+        <span class="marquee-stroke"
+          >DSA<span class="c"> ▸ </span>Robotics<span class="c"> ▸ </span>AI /
+          ML<span class="c"> ▸ </span>MERN<span class="c"> ▸ </span>Content<span
+            class="c"
+          >
+            ▸ </span
+          >Freelance<span class="c"> ▸ </span></span
+        >
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+      <div class="container grid about-grid">
+        <div>
+          <div class="sec-label reveal">About</div>
+          <h2 class="sec-title reveal">
+            The <span class="outline">engineer</span> &amp; creator
+          </h2>
+          <p class="reveal lead" style="max-width: 560px">
+            I'm an <strong class="cyan">aspiring engineer</strong> driven by
+            curiosity and consistency, with a strong foundation in problem
+            solving, robotics, and artificial intelligence. I enjoy building
+            systems that blend logic, creativity, and real-world impact — from
+            algorithms and robots to content and code.
+          </p>
+          <div class="skill-list reveal reveal-delay-1">
+            <span class="chip">DSA &amp; Competitive Programming</span>
+            <span class="chip">Robotics &amp; ROS2</span>
+            <span class="chip">AI / Machine Learning</span>
+            <span class="chip">MERN</span>
+            <span class="chip">Computer Vision</span>
+            <span class="chip">Content Writing</span>
+            <span class="chip">Freelancing</span>
+          </div>
+        </div>
+        <div class="card reveal reveal-delay-2">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <div class="badge">What I'm focusing on</div>
+          <h3
+            style="
+              margin: 0.7rem 0 0.6rem;
+              text-transform: uppercase;
+              letter-spacing: 0.02em;
+            "
+          >
+            Building strong fundamentals
+          </h3>
+          <p class="muted">
+            Solving meaningful problems, and creating work that speaks for
+            itself.
+          </p>
+          <div
+            style="height: 1px; background: var(--border); margin: 16px 0"
+          ></div>
+          <ul class="f-list">
+            <li>
+              Improving DSA, MERN, logic building, and competitive programming
+              consistency
+            </li>
+            <li>
+              Developing robotics and AI systems with real-world relevance
+            </li>
+            <li>
+              Creating impactful content and delivering quality freelance work
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Work</div>
+        <h2 class="sec-title reveal">
+          Selected <span class="outline">projects</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 560px">
+          A selection of my technical and creative work. More on my
+          <a href="https://github.com/dhivya-1010" class="cyan" target="_blank"
+            >GitHub</a
+          >.
+        </p>
+
+        <div class="grid projects-grid">
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Featured</div>
+            <h3>IGNUS A3D — Monocular Depth Estimation</h3>
+            <p class="muted">
+              A real-time perception system that estimates depth from a single
+              RGB camera using deep learning models, aimed at enhancing robotic
+              navigation and situational awareness.
+            </p>
+            <div class="tags">
+              <span class="chip">Computer Vision</span>
+              <span class="chip">Deep Learning</span>
+              <span class="chip">MiDaS</span>
+              <span class="chip">Python</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://medium.com/@dhivya.writess/ignus-a3d-our-journey-into-monocular-depth-estimation-using-a-single-rgb-camera-24fb824897fe"
+                class="cyan"
+                target="_blank"
+                >Details</a
+              >
+              <a
+                href="https://github.com/dhivya-1010/MonocularDepth.git"
+                class="cyan"
+                target="_blank"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Web App</div>
+            <h3>GrindMap</h3>
+            <p class="muted">
+              A productivity-focused web app to track coding progress across
+              platforms — activity tracking, streak monitoring, and performance
+              insights, with an interactive React UI.
+            </p>
+            <div class="tags">
+              <span class="chip">React</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">UI/UX</span>
+              <span class="chip">Frontend</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://grindmap-v2.vercel.app/"
+                class="cyan"
+                target="_blank"
+                >Live</a
+              >
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Robotics</div>
+            <h3>Autonomous Rover Project</h3>
+            <p class="muted">
+              Designed and developed a rover system focusing on movement
+              control, sensor integration, and robotic workflows using ROS2
+              concepts.
+            </p>
+            <div class="tags">
+              <span class="chip">Robotics</span>
+              <span class="chip">ROS2</span>
+              <span class="chip">Sensors</span>
+              <span class="chip">Python</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://www.linkedin.com/posts/dhivya-v-085313314_neuroxiilabs-caterpillarinc-autonomy-ugcPost-7413483288369111040-9NUK?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE_HyaUBMV1xv0Q-doJe4cWiKJzR3LbewH0"
+                class="cyan"
+                target="_blank"
+                >Outcomes</a
+              >
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">AI / ML</div>
+            <h3>Silexa — Hand Gesture Recognition</h3>
+            <p class="muted">
+              A computer vision based hand gesture recognition system using
+              CNNs, capable of identifying static hand gestures from live camera
+              input.
+            </p>
+            <div class="tags">
+              <span class="chip">Machine Learning</span>
+              <span class="chip">CNN</span>
+              <span class="chip">OpenCV</span>
+              <span class="chip">Python</span>
+            </div>
+            <div class="meta">
+              <a href="#" class="cyan">Demo</a>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Creative Writing</div>
+            <h3>"Limited Edition" — Author</h3>
+            <p class="muted">
+              Authored a book showcasing creative writing, storytelling, and
+              original thought, reflecting strong communication and content
+              creation skills.
+            </p>
+            <div class="tags">
+              <span class="chip">Content Writing</span>
+              <span class="chip">Storytelling</span>
+              <span class="chip">Creative Work</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://medium.com/@dhivya.writess/limited-edition-first-year-first-book-forever-special-35f48323093d"
+                class="cyan"
+                target="_blank"
+                >About the Book</a
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Journey</div>
+        <h2 class="sec-title reveal">
+          Experience &amp; <span class="outline">growth</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 560px">
+          A quick timeline of my learning journey, hands-on work, and skill
+          development.
+        </p>
+
+        <div class="reveal">
+          <details class="acc" open>
+            <summary class="acc-head">
+              <div>
+                <strong>DSA &amp; Competitive Programming Learner</strong>
+                <div class="where">Self-Driven Practice • 2022 — Present</div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Consistently practicing Data Structures and Algorithms using
+                  Python and C++.
+                </li>
+                <li>
+                  Solving problems on competitive platforms to strengthen logic
+                  and efficiency.
+                </li>
+                <li>
+                  Focused on optimizing solutions with better time and space
+                  complexity.
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>Robotics &amp; ROS2 Enthusiast</strong>
+                <div class="where">
+                  Academic &amp; Project-Based Learning • 2023 — Present
+                </div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Worked with robotics fundamentals and ROS2 for building
+                  modular robotic systems.
+                </li>
+                <li>
+                  Explored perception, sensor integration, and basic control
+                  workflows.
+                </li>
+                <li>
+                  Developed strong debugging skills and system-level thinking.
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>AI / ML &amp; Computer Vision Developer</strong>
+                <div class="where">
+                  Projects &amp; Experiments • 2023 — Present
+                </div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Built AI/ML and computer vision projects using CNNs and
+                  OpenCV.
+                </li>
+                <li>
+                  Handled data preprocessing, model training, and accuracy
+                  improvement.
+                </li>
+                <li>
+                  Applied ML techniques to solve real-world and academic problem
+                  statements.
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>Web Development Learner</strong>
+                <div class="where">
+                  Personal &amp; Academic Projects • 2022 — Present
+                </div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Built responsive websites using HTML, CSS, and JavaScript.
+                </li>
+                <li>
+                  Focused on clean UI, usability, and basic performance
+                  optimization.
+                </li>
+                <li>
+                  Integrated web projects with backend logic and APIs where
+                  required.
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>Content Writer &amp; Freelancer</strong>
+                <div class="where">Independent Work • 2021 — Present</div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Created technical and non-technical content with a strong
+                  storytelling approach.
+                </li>
+                <li>
+                  Worked with clients on freelance projects, handling
+                  communication and deadlines.
+                </li>
+                <li>
+                  Improved adaptability, consistency, and client-facing skills.
+                </li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUME ================= -->
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Resume</div>
+        <h2 class="sec-title reveal">
+          Download &amp; <span class="outline">preview</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 560px">
+          Preview below or use the download button.
+        </p>
+        <div class="resume-cta reveal">
+          <a class="btn btn--solid" href="DHIVYA V RESUME.pdf" download>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="18"
+              height="18"
+            >
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+            </svg>
+            Download PDF
+          </a>
+          <a class="btn" href="#contact">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="18"
+              height="18"
+            >
+              <path d="M4 4h16v16H4zM22 6l-10 7L2 6" />
+            </svg>
+            Contact Me
+          </a>
+        </div>
+        <div class="pdf-wrap reveal">
+          <iframe
+            class="pdf"
+            src="DHIVYA V RESUME.pdf"
+            title="Resume preview"
+          ></iframe>
+          <div class="pdf-fallback">
+            If the PDF doesn't load,
+            <a
+              class="cyan"
+              href="DHIVYA V RESUME.pdf"
+              target="_blank"
+              rel="noopener"
+              >open it in a new tab</a
+            >.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section">
+      <div class="container contact-grid grid">
+        <div>
+          <div class="sec-label reveal">Contact</div>
+          <h2 class="sec-title reveal">
+            Let's work <span class="outline">together</span>
+          </h2>
+          <p class="reveal lead" style="max-width: 460px">
+            Tell me about your project, timeline, and goals. I usually reply
+            within 24 hours.
+          </p>
+          <div class="card reveal reveal-delay-1">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div
+              class="muted"
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+              "
+            >
+              Email
+            </div>
+            <div style="font-weight: 700; font-size: 1.1rem">
+              dhivya.writess@gmail.com
+            </div>
+            <div
+              style="height: 1px; background: var(--border); margin: 14px 0"
+            ></div>
+            <div
+              class="muted"
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+              "
+            >
+              Social
+            </div>
+            <div class="social-row">
+              <a
+                class="chip"
+                href="https://medium.com/@dhivya.writess"
+                target="_blank"
+                aria-label="Medium"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M4.37 6.36c.03-.32-.08-.64-.3-.88L2.3 3.4v-.5h5.48l4.24 9.3 3.73-9.3h5.22v.5l-1.5 1.44c-.13.1-.2.27-.17.44v12.06c-.03.17.04.34.17.44l1.46 1.44v.5h-7.36v-.5l1.52-1.48c.15-.15.15-.2.15-.44V7.56l-4.22 10.7h-.57L5.42 7.56v8.96c-.04.28.05.56.25.76l1.98 2.4v.5H2.05v-.5l1.98-2.4c.19-.2.28-.48.24-.76z"
+                  />
+                </svg>
+                Medium
+              </a>
+              <a
+                class="chip"
+                href="https://github.com/dhivya-1010"
+                target="_blank"
+                aria-label="GitHub"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.6-.7 1.6-.7.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"
+                  />
+                </svg>
+                GitHub
+              </a>
+              <a
+                class="chip"
+                href="https://www.linkedin.com/in/dhivya-v-085313314/"
+                target="_blank"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h4v12H3zM9 8.98h3.8v1.6h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.6 4.7 6v6.2h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal reveal-delay-2">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <div class="badge">Quick stats</div>
+          <h3 style="margin: 0.7rem 0 1rem; text-transform: uppercase">
+            At a glance
+          </h3>
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px">
+            <div>
+              <div class="muted" style="font-size: 0.8rem">Tech Focus</div>
+              <div style="font-weight: 700; font-size: 1.2rem">
+                DSA &amp; MERN
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="font-size: 0.8rem">Projects</div>
+              <div style="font-weight: 700; font-size: 1.2rem">5+</div>
+            </div>
+            <div>
+              <div class="muted" style="font-size: 0.8rem">Domains</div>
+              <div style="font-weight: 700; font-size: 1.2rem">
+                Robotics • AI/ML
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="font-size: 0.8rem">Location</div>
+              <div style="font-weight: 700; font-size: 1.2rem">
+                Coimbatore, India
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> DHIVYA V</div>
+        <div class="muted">Engineer • Creator • Problem Solver</div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile nav toggle
+      const menuBtn = document.getElementById("menuBtn");
+      const mnav = document.getElementById("mnav");
+      menuBtn?.addEventListener("click", () => {
+        const open = mnav.style.display === "block";
+        mnav.style.display = open ? "none" : "block";
+        menuBtn.setAttribute("aria-expanded", String(!open));
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href").slice(1);
+          const el = document.getElementById(id);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.pushState(null, "", "#" + id);
+          }
+        });
+      });
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.15 },
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // Year (null-safe)
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="assets/js/animation.js"></script>
+  </body>
 </html>
