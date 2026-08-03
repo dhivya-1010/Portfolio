@@ -100,9 +100,10 @@
 
       /* ---------- Utilities ---------- */
       .container {
-        max-width: 1240px;
+        max-width: 1320px;
         margin: 0 auto;
         padding: 0 24px;
+        position: relative;
       }
       .muted {
         color: var(--muted);
@@ -266,6 +267,195 @@
         display: flex;
         gap: 14px;
         flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: rgba(18, 226, 255, 0.08);
+        color: var(--cyan);
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--cyan-glow);
+        background: rgba(18, 226, 255, 0.15);
+      }
+      .btn--solid {
+        background: var(--cyan);
+        color: #000;
+        border-color: var(--cyan);
+        box-shadow: var(--cyan-glow);
+      }
+      .btn--solid:hover {
+        background: #5ceaff;
+      }
+
+      .hero {
+        position: relative;
+        min-height: calc(100svh - 64px);
+        display: flex;
+        align-items: center;
+        padding: 72px 0 92px;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        right: -8%;
+        top: -8%;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(18, 226, 255, 0.22),
+          transparent 72%
+        );
+        filter: blur(34px);
+        pointer-events: none;
+      }
+      .hero-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(310px, 0.92fr);
+        gap: 28px;
+        align-items: center;
+      }
+      .hero-copy {
+        max-width: 740px;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(18, 226, 255, 0.05);
+        color: var(--cyan);
+        font-size: 0.82rem;
+        font-family: var(--font-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero-tag .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: var(--cyan-glow);
+        animation: pulse 1.6s infinite;
+      }
+      .hero h1 {
+        font-family: var(--font-hero);
+        font-weight: 400;
+        font-size: clamp(2.5rem, 1.35rem + 6.4vw, 5.8rem);
+        line-height: 0.92;
+        letter-spacing: 0.005em;
+        margin: 1.2rem 0 1.2rem;
+        text-transform: uppercase;
+      }
+      .hero h1 .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--cyan);
+        text-shadow: var(--cyan-glow);
+      }
+      .hero h1 .fill {
+        color: #fff;
+        text-shadow: 0 0 30px rgba(18, 226, 255, 0.45);
+      }
+      .hero p {
+        max-width: 560px;
+        font-size: 1.08rem;
+        color: var(--muted);
+        margin: 0 0 2rem;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-panel {
+        position: relative;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 24px;
+        background: linear-gradient(
+          140deg,
+          rgba(18, 226, 255, 0.16),
+          rgba(8, 11, 20, 0.8)
+        );
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        backdrop-filter: blur(18px);
+      }
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          125deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.08) 50%,
+          transparent 100%
+        );
+        transform: translateX(-120%);
+        animation: shimmer 6s linear infinite;
+        pointer-events: none;
+      }
+      .hero-panel h3 {
+        margin: 0.8rem 0 0.7rem;
+        font-size: 1.12rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .hero-panel p {
+        margin: 0 0 1.1rem;
+        font-size: 0.96rem;
+      }
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .hero-metric {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 14px;
+        background: rgba(2, 6, 14, 0.34);
+      }
+      .hero-metric strong {
+        display: block;
+        color: var(--cyan);
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+      .hero-metric span {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(120%);
+        }
       }
       .btn {
         display: inline-flex;
@@ -751,59 +941,92 @@
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="hero-inner">
-        <span class="hero-tag"
-          ><span class="dot"></span> Engineer • Creator • Problem Solver</span
-        >
-        <h1 class="reveal">
-          Hi, I'm <span class="fill">DHIVYA</span><br />
-          An aspiring<br />
-          <span class="outline">engineer</span>
-        </h1>
-        <p class="reveal reveal-delay-1">
-          Turning logic into solutions — from DSA and robotics to AI/ML, web
-          development, content writing, and freelance work that delivers real
-          impact.
-        </p>
-        <div class="hero-cta reveal reveal-delay-2">
-          <a href="DHIVYA V RESUME.pdf" class="btn btn--solid" download>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              width="18"
-              height="18"
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-tag"
+              ><span class="dot"></span> Engineer • Creator • Problem
+              Solver</span
             >
-              <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
-            </svg>
-            View Resume
-          </a>
-          <a href="#projects" class="btn">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              width="18"
-              height="18"
-            >
-              <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" />
-            </svg>
-            See Projects
-          </a>
-          <span class="btn btn--ghost" style="background: transparent">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-            Available for freelance
-          </span>
+            <h1 class="reveal">
+              Hi, I'm <span class="fill">DHIVYA</span><br />
+              An aspiring<br />
+              <span class="outline">engineer</span>
+            </h1>
+            <p class="reveal reveal-delay-1">
+              Turning logic into solutions — from DSA and robotics to AI/ML, web
+              development, content writing, and freelance work that delivers
+              real impact.
+            </p>
+            <div class="hero-cta reveal reveal-delay-2">
+              <a href="DHIVYA V RESUME.pdf" class="btn btn--solid" download>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+                </svg>
+                View Resume
+              </a>
+              <a href="#projects" class="btn">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" />
+                </svg>
+                See Projects
+              </a>
+              <span class="btn btn--ghost" style="background: transparent">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                Available for freelance
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal reveal-delay-2">
+            <div class="badge">Focus • Build • Share</div>
+            <h3>Crafting thoughtful digital experiences</h3>
+            <p>
+              From robotics and computer vision to polished web products, I
+              enjoy turning ideas into work that feels sharp, fast, and
+              memorable.
+            </p>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <strong>5+</strong>
+                <span>hands-on projects</span>
+              </div>
+              <div class="hero-metric">
+                <strong>3+</strong>
+                <span>core domains</span>
+              </div>
+              <div class="hero-metric">
+                <strong>∞</strong>
+                <span>curiosity</span>
+              </div>
+              <div class="hero-metric">
+                <strong>24/7</strong>
+                <span>learning mode</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

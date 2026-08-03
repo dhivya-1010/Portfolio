@@ -37,7 +37,16 @@ portfolio/
 
 ## 🚀 Deploy to GitHub Pages
 
-### Option A — Deploy from the `main` branch
+The repository now includes a GitHub Actions workflow that publishes the site automatically from the `main` branch.
+
+### Option A — Automatic deployment
+
+1. Push the project to GitHub.
+2. Open **Settings → Pages**.
+3. Set **Build and deployment** to **GitHub Actions**.
+4. The workflow in [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) will build and publish the site.
+
+### Option B — Deploy from the `main` branch manually
 
 1. Create a GitHub repository and push this folder to it.
 2. Go to **Settings → Pages**.
