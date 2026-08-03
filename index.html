@@ -27,15 +27,15 @@
 
     <style>
       :root {
-        --bg: #05070d;
-        --bg-2: #0a0e17;
-        --cyan: #12e2ff;
-        --cyan-dim: rgba(18, 226, 255, 0.12);
-        --cyan-glow: 0 0 44px rgba(18, 226, 255, 0.55);
+        --bg: #000000;
+        --bg-2: #0a0a0a;
+        --cyan: #ffffff;
+        --cyan-dim: rgba(255, 255, 255, 0.12);
+        --cyan-glow: 0 0 44px rgba(255, 255, 255, 0.4);
         --white: #ffffff;
-        --text: #eef4ff;
-        --muted: #8b96ad;
-        --border: rgba(18, 226, 255, 0.28);
+        --text: #f2f2f2;
+        --muted: #9a9a9a;
+        --border: rgba(255, 255, 255, 0.28);
         --font-hero: "Archivo Black", "Arial Black", sans-serif;
         --font-tech: "Space Grotesk", system-ui, sans-serif;
         --font-mono: "JetBrains Mono", monospace;
@@ -56,12 +56,12 @@
         background:
           radial-gradient(
             1100px 700px at 85% -10%,
-            rgba(18, 226, 255, 0.1),
+            rgba(255, 255, 255, 0.08),
             transparent
           ),
           radial-gradient(
             900px 600px at -10% 15%,
-            rgba(18, 226, 255, 0.06),
+            rgba(255, 255, 255, 0.04),
             transparent
           ),
           var(--bg);
@@ -213,7 +213,7 @@
         padding: 0.45rem 1rem;
         border: 1px solid var(--border);
         border-radius: 999px;
-        background: rgba(18, 226, 255, 0.05);
+        background: rgba(255, 255, 255, 0.05);
         color: var(--cyan);
         font-size: 0.82rem;
         font-family: var(--font-mono);
@@ -255,7 +255,7 @@
       }
       .hero h1 .fill {
         color: #fff;
-        text-shadow: 0 0 30px rgba(18, 226, 255, 0.45);
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.45);
       }
       .hero p {
         max-width: 520px;
@@ -276,7 +276,7 @@
         border-radius: 999px;
         font-weight: 600;
         border: 1px solid var(--border);
-        background: rgba(18, 226, 255, 0.08);
+        background: rgba(255, 255, 255, 0.08);
         color: var(--cyan);
         cursor: pointer;
         transition:
@@ -287,7 +287,7 @@
       .btn:hover {
         transform: translateY(-2px);
         box-shadow: var(--cyan-glow);
-        background: rgba(18, 226, 255, 0.15);
+        background: rgba(255, 255, 255, 0.15);
       }
       .btn--solid {
         background: var(--cyan);
@@ -296,7 +296,7 @@
         box-shadow: var(--cyan-glow);
       }
       .btn--solid:hover {
-        background: #5ceaff;
+        background: #e0e0e0;
       }
 
       .hero {
@@ -318,7 +318,7 @@
         border-radius: 50%;
         background: radial-gradient(
           circle,
-          rgba(18, 226, 255, 0.22),
+          rgba(255, 255, 255, 0.22),
           transparent 72%
         );
         filter: blur(34px);
@@ -346,7 +346,7 @@
         padding: 0.45rem 1rem;
         border: 1px solid var(--border);
         border-radius: 999px;
-        background: rgba(18, 226, 255, 0.05);
+        background: rgba(255, 255, 255, 0.05);
         color: var(--cyan);
         font-size: 0.82rem;
         font-family: var(--font-mono);
@@ -377,7 +377,7 @@
       }
       .hero h1 .fill {
         color: #fff;
-        text-shadow: 0 0 30px rgba(18, 226, 255, 0.45);
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.45);
       }
       .hero p {
         max-width: 560px;
@@ -397,7 +397,7 @@
         padding: 24px;
         background: linear-gradient(
           140deg,
-          rgba(18, 226, 255, 0.16),
+          rgba(255, 255, 255, 0.16),
           rgba(8, 11, 20, 0.8)
         );
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
@@ -465,7 +465,7 @@
         border-radius: 999px;
         font-weight: 600;
         border: 1px solid var(--border);
-        background: rgba(18, 226, 255, 0.08);
+        background: rgba(255, 255, 255, 0.08);
         color: var(--cyan);
         cursor: pointer;
         transition:
@@ -476,7 +476,7 @@
       .btn:hover {
         transform: translateY(-2px);
         box-shadow: var(--cyan-glow);
-        background: rgba(18, 226, 255, 0.15);
+        background: rgba(255, 255, 255, 0.15);
       }
       .btn--solid {
         background: var(--cyan);
@@ -485,7 +485,7 @@
         box-shadow: var(--cyan-glow);
       }
       .btn--solid:hover {
-        background: #5ceaff;
+        background: #e0e0e0;
       }
 
       /* ---------- Section basics ---------- */
@@ -583,7 +583,7 @@
       .card:hover {
         border-color: var(--cyan);
         box-shadow:
-          0 0 50px rgba(18, 226, 255, 0.18),
+          0 0 50px rgba(255, 255, 255, 0.18),
           var(--cyan-glow);
         transform: translateY(-4px);
       }
@@ -633,7 +633,7 @@
         border: 1px solid var(--border);
         padding: 0.3rem 0.7rem;
         border-radius: 999px;
-        background: rgba(18, 226, 255, 0.06);
+        background: rgba(255, 255, 255, 0.06);
       }
 
       /* ---------- About ---------- */
@@ -654,7 +654,7 @@
         padding: 0.42rem 0.85rem;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: rgba(18, 226, 255, 0.05);
+        background: rgba(255, 255, 255, 0.05);
         color: var(--text);
         font-size: 0.82rem;
         font-family: var(--font-mono);
@@ -767,7 +767,7 @@
       }
       .acc[open] .acc-head .arrow {
         transform: rotate(45deg);
-        background: rgba(18, 226, 255, 0.1);
+        background: rgba(255, 255, 255, 0.1);
       }
       .acc-body {
         padding: 0 24px 22px;

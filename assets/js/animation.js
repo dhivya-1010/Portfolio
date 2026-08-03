@@ -61,6 +61,7 @@
   const rainGeoArr = [];
   const rainMatArr = [];
   const rainPointsArr = [];
+  const rainSpanX = isMobile ? 16 : 26; // spread wider left-right
   for (let c = 0; c < rainCols; c++) {
     const n = rainRows;
     const pos = new Float32Array(n * 3);
@@ -68,7 +69,7 @@
     const headY = Math.random() * 12 - 6;
     for (let r = 0; r < n; r++) {
       const y = headY - r * 0.42;
-      pos[r * 3] = (c / rainCols - 0.5) * 18;
+      pos[r * 3] = (c / rainCols - 0.5) * rainSpanX;
       pos[r * 3 + 1] = y;
       pos[r * 3 + 2] = -6 - Math.random() * 3;
       speed[r] = 0.8 + Math.random() * 1.6;
@@ -142,7 +143,7 @@
   for (let i = 0; i < wordDefs; i++) {
     const s = makeTextSprite(words[i % words.length]);
     s.position.set(
-      (Math.random() - 0.5) * 16,
+      (Math.random() - 0.5) * 28,
       (Math.random() - 0.5) * 10,
       -2 - Math.random() * 8,
     );
@@ -390,7 +391,7 @@
     for (let i = 0; i < obj.count; i++) {
       const g = obj.fn();
       g.position.set(
-        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 30,
         obj.yOff + (Math.random() - 0.5) * 9,
         -3 - Math.random() * 12,
       );
@@ -603,79 +604,6 @@
     shockwaves.push({ mesh: ring, life: 0 });
   }
   let shockTimer = 0;
-
-  // ============================
-  // 5b. GALAXY SPIRAL (spherical waves style)
-  // ============================
-  const galaxyGroup = new THREE.Group();
-  galaxyGroup.position.set(isMobile ? 0 : -4, 0, -6);
-  scene.add(galaxyGroup);
-
-  const galaxyCount = isMobile ? 2500 : 6000;
-  const galaxyPos = new Float32Array(galaxyCount * 3);
-  const galaxyColors = new Float32Array(galaxyCount * 3);
-  const galaxySizes = new Float32Array(galaxyCount);
-
-  const arms = 4;
-  const radius = 4.5;
-  const spiralTightness = 6;
-  const branch = 0.55;
-
-  for (let i = 0; i < galaxyCount; i++) {
-    // Spiral arm radius (denser near center)
-    const r = Math.pow(Math.random(), 0.45) * radius;
-    const armIndex = i % arms;
-    const armAngle = (armIndex / arms) * Math.PI * 2;
-    const spinAngle = r * spiralTightness;
-
-    // Random offset within the arm (branching)
-    const angleOffset = (Math.random() - 0.5) * branch * (1 - r / radius);
-    const yOffset = (Math.random() - 0.5) * 0.35 * (1 - r / radius);
-
-    const x = Math.cos(armAngle + spinAngle + angleOffset) * r;
-    const z = Math.sin(armAngle + spinAngle + angleOffset) * r;
-    const y = yOffset;
-
-    galaxyPos[i * 3] = x;
-    galaxyPos[i * 3 + 1] = y;
-    galaxyPos[i * 3 + 2] = z;
-
-    // Color: cyan -> white based on radius (core brighter)
-    const t = r / radius;
-    const near = 1 - t;
-    const c = new THREE.Color();
-    c.lerpColors(white, cyan, t); // white core, cyan edge
-    galaxyColors[i * 3] = c.r;
-    galaxyColors[i * 3 + 1] = c.g;
-    galaxyColors[i * 3 + 2] = c.b;
-
-    galaxySizes[i] = 0.06 + (1 - t) * 0.1;
-  }
-  const galaxyGeometry = new THREE.BufferGeometry();
-  galaxyGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(galaxyPos, 3),
-  );
-  galaxyGeometry.setAttribute(
-    "color",
-    new THREE.BufferAttribute(galaxyColors, 3),
-  );
-  galaxyGeometry.setAttribute(
-    "size",
-    new THREE.BufferAttribute(galaxySizes, 1),
-  );
-
-  const galaxyMat = new THREE.PointsMaterial({
-    size: 0.1,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.8,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    sizeAttenuation: true,
-  });
-  const galaxyPts = new THREE.Points(galaxyGeometry, galaxyMat);
-  galaxyGroup.add(galaxyPts);
 
   // ==================
   // 6. LIGHTS
@@ -897,12 +825,6 @@
       sw.mesh.position.y = robotCore.position.y;
       sw.mesh.material.opacity = 0.4 * (1 - p);
     }
-
-    // --- Galaxy spiral: rotate + gentle float ---
-    galaxyGroup.rotation.y += dt * 0.12;
-    galaxyGroup.rotation.x = 0.3 + Math.sin(t * 0.3) * 0.08;
-    galaxyGroup.position.y = Math.sin(t * 0.4) * 0.3;
-    galaxyMat.opacity = 0.6 + Math.sin(t * 0.7) * 0.15;
 
     // --- Scroll-triggered burst particles ---
     for (let i = bursts.length - 1; i >= 0; i--) {
