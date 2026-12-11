@@ -690,7 +690,7 @@
 
       /* ---------- Projects ---------- */
       .projects-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
       .project h3 {
         margin: 12px 0 6px;
@@ -712,37 +712,81 @@
         font-size: 0.9rem;
       }
       .media-gallery {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .media-gallery--two {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .media-gallery--single {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .media-gallery a {
-        display: block;
+        position: relative;
+        margin-top: 16px;
         overflow: hidden;
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 14px;
         background: var(--bg-2);
+      }
+      .media-carousel__stage {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--bg-2);
+      }
+      .media-carousel__stage > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .media-carousel__stage > a[hidden] {
+        display: none;
       }
       .media-gallery img {
         display: block;
         width: 100%;
-        aspect-ratio: 4 / 3;
+        height: 100%;
         object-fit: cover;
-        transition: transform 0.25s ease;
-      }
-      .media-gallery a:hover img {
-        transform: scale(1.04);
       }
       .media-gallery--contain img {
         object-fit: contain;
         background: #fff;
+      }
+      .media-carousel__arrow {
+        position: absolute;
+        top: 50%;
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: rgba(5, 7, 13, 0.78);
+        color: var(--text);
+        cursor: pointer;
+        transform: translateY(-50%);
+      }
+      .media-carousel__arrow:hover {
+        border-color: var(--cyan);
+        background: rgba(5, 7, 13, 0.95);
+      }
+      .media-carousel__arrow--previous {
+        left: 12px;
+      }
+      .media-carousel__arrow--next {
+        right: 12px;
+      }
+      .media-carousel__dots {
+        display: flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .media-carousel__dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+      }
+      .media-carousel__dot[aria-current="true"] {
+        width: 22px;
+        background: var(--cyan);
       }
       .meta a.cyan {
         border-bottom: 1px solid transparent;
@@ -754,7 +798,7 @@
 
       /* ---------- Achievements ---------- */
       .achievements-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
       .achievement-card {
         display: flex;
@@ -1021,9 +1065,6 @@
         .section {
           padding: 72px 0;
         }
-        .media-gallery:not(.media-gallery--single) {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
         .hero {
           min-height: auto;
           padding: 70px 0;
@@ -1041,9 +1082,6 @@
       @media (prefers-reduced-motion: reduce) {
         .marquee-track {
           animation: none;
-        }
-        .media-gallery img {
-          transition: none;
         }
         html {
           scroll-behavior: auto;
@@ -1314,6 +1352,14 @@
               <span class="chip">NOAA SWPC</span>
               <span class="chip">Orbit &amp; Visibility Geometry</span>
             </div>
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="AMDSF research publication and acceptance documents">
+              <a href="assets/images/EAI_BDCC_certificate.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/EAI_BDCC_certificate.png" alt="EAI BDCC 2026 conference certificate for the AMDSF paper" loading="lazy" />
+              </a>
+              <a href="assets/images/EAI_BDCC_acceptance.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/EAI_BDCC_acceptance.png" alt="EAI BDCC acceptance notice for the AMDSF paper" loading="lazy" />
+              </a>
+            </div>
             <div class="meta">
               <a href="https://frontend-five-mauve-12.vercel.app/" class="cyan" target="_blank" rel="noopener noreferrer">Live</a>
               <a href="https://github.com/dhivya-1010/AMDSF.git" class="cyan" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1363,6 +1409,11 @@
               <span class="chip">OpenCV</span>
               <span class="chip">PyTorch</span>
               <span class="chip">KITTI &amp; NYUv2</span>
+            </div>
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="Caterpillar Tech Challenge recognition">
+              <a href="assets/images/Tech_Challenge.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Tech_Challenge.png" alt="Caterpillar Tech Challenge awards and keepsakes" loading="lazy" />
+              </a>
             </div>
             <div class="meta">
               <a href="https://drive.google.com/file/d/1m6wdjk_9IkxO9muoY0II7g_tn2Lw0WNc/view?usp=sharing" class="cyan" target="_blank" rel="noopener noreferrer">Demo</a>
@@ -1605,10 +1656,10 @@
 
         <div class="grid achievements-grid">
           <!-- Achievement 1: Unstop Campus Champion -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>Unstop</span>
                 <span class="date">SEP 2026</span>
@@ -1618,17 +1669,17 @@
               <p class="muted">
                 Selected as the official campus representative for Unstop. Driving student engagement in national tech contests, competitive coding challenges, and hackathon opportunities.
               </p>
-              <div class="media-gallery media-gallery--contain" role="group" aria-label="Unstop Campus Champion photos and rankings">
-                <a href="assets/images/Unstop_Campus_Champion_ig_post.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/Unstop_Campus_Champion_ig_post.png" alt="Unstop Campus Champion recognition with the campus team" loading="lazy" />
-                </a>
-                <a href="assets/images/Unstop_Campus_Champion_College_rank.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/Unstop_Campus_Champion_College_rank.png" alt="Unstop Campus Champion college leaderboard" loading="lazy" />
-                </a>
-                <a href="assets/images/Unstop_Campus_Champion_overall_rank.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/Unstop_Campus_Champion_overall_rank.png" alt="Unstop Campus Champion overall leaderboard" loading="lazy" />
-                </a>
-              </div>
+            </div>
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="Unstop Campus Champion photos and rankings">
+              <a href="assets/images/Unstop_Campus_Champion_ig_post.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Unstop_Campus_Champion_ig_post.png" alt="Unstop Campus Champion recognition with the campus team" loading="lazy" />
+              </a>
+              <a href="assets/images/Unstop_Campus_Champion_College_rank.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Unstop_Campus_Champion_College_rank.png" alt="Unstop Campus Champion college leaderboard" loading="lazy" />
+              </a>
+              <a href="assets/images/Unstop_Campus_Champion_overall_rank.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Unstop_Campus_Champion_overall_rank.png" alt="Unstop Campus Champion overall leaderboard" loading="lazy" />
+              </a>
             </div>
             <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
               <span>▹ Role: Official Campus Representative</span>
@@ -1636,10 +1687,10 @@
           </article>
 
           <!-- Achievement 2: Caterpillar Autonomy Challenge -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>IIT Madras &amp; Caterpillar</span>
                 <span class="date">JAN 2026</span>
@@ -1649,11 +1700,11 @@
               <p class="muted">
                 Finalist in designing and building a functional autonomous excavation rover conducted at IIT Madras, mastering ROS2 robotics navigation and sensor integration.
               </p>
-              <div class="media-gallery media-gallery--single media-gallery--contain" role="group" aria-label="Autonomy Challenge finalist photo">
-                <a href="assets/images/Autonomy_Challenge_ig_post.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/Autonomy_Challenge_ig_post.png" alt="Autonomy Challenge finalist recognition and team photo" loading="lazy" />
-                </a>
-              </div>
+            </div>
+            <div class="media-gallery media-gallery--single media-gallery--contain" role="group" aria-label="Autonomy Challenge finalist photo">
+              <a href="assets/images/Autonomy_Challenge_ig_post.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Autonomy_Challenge_ig_post.png" alt="Autonomy Challenge finalist recognition and team photo" loading="lazy" />
+              </a>
             </div>
             <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
               <span>▹ Venue: IIT Madras • Finalist</span>
@@ -1661,10 +1712,10 @@
           </article>
 
           <!-- Achievement 3: NEC IIT Bombay -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>IIT Bombay</span>
                 <span class="date">NOV 2025</span>
@@ -1674,14 +1725,14 @@
               <p class="muted">
                 Secured Top 6 rank among 530+ competing teams from institutions across India. Shortlisted for the final grand showcase round at IIT Bombay.
               </p>
-              <div class="media-gallery media-gallery--two" role="group" aria-label="National Entrepreneurship Challenge photos">
-                <a href="assets/images/NEC_IIT_B.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/NEC_IIT_B.png" alt="Team at the National Entrepreneurship Challenge at IIT Bombay" loading="lazy" />
-                </a>
-                <a href="assets/images/NEC_2026.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/NEC_2026.png" alt="Team at the E-Summit 2026" loading="lazy" />
-                </a>
-              </div>
+            </div>
+            <div class="media-gallery media-gallery--two" role="group" aria-label="National Entrepreneurship Challenge photos">
+              <a href="assets/images/NEC_IIT_B.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/NEC_IIT_B.png" alt="Team at the National Entrepreneurship Challenge at IIT Bombay" loading="lazy" />
+              </a>
+              <a href="assets/images/NEC_2026.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/NEC_2026.png" alt="Team at the E-Summit 2026" loading="lazy" />
+              </a>
             </div>
             <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
               <span>▹ Top 6 of 530+ Teams Nationwide</span>
@@ -1689,10 +1740,10 @@
           </article>
 
           <!-- Achievement 4: MSME Idea Hackathon -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>Ministry of MSME</span>
                 <span class="date">AUG 2025</span>
@@ -1702,11 +1753,11 @@
               <p class="muted">
                 Project idea shortlisted and recommended for the MSME Idea Hackathon 5.0.
               </p>
-              <div class="media-gallery media-gallery--single" role="group" aria-label="MSME Idea Hackathon photo">
-                <a href="assets/images/MSME_5.0.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/MSME_5.0.png" alt="MSME Idea Hackathon 5.0 event photo" loading="lazy" />
-                </a>
-              </div>
+            </div>
+            <div class="media-gallery media-gallery--single" role="group" aria-label="MSME Idea Hackathon photo">
+              <a href="assets/images/MSME_5.0.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/MSME_5.0.png" alt="MSME Idea Hackathon 5.0 event photo" loading="lazy" />
+              </a>
             </div>
             <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
               <span>▹ Shortlisted &amp; Recommended</span>
@@ -1714,10 +1765,10 @@
           </article>
 
           <!-- Achievement 5: Caterpillar Tech-A-Thon -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>Caterpillar Inc.</span>
                 <span class="date">JUN 2025</span>
@@ -1727,22 +1778,18 @@
               <p class="muted">
                 Top 10 among 2,250+ teams across India and shortlisted for the final round at Caterpillar Inc. for computer-vision-based depth perception.
               </p>
-              <div class="media-gallery media-gallery--single media-gallery--contain" role="group" aria-label="Caterpillar Tech-A-Thon photo">
-                <a href="assets/images/Tech_Challenge.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/Tech_Challenge.png" alt="Caterpillar Tech-A-Thon awards and keepsakes" loading="lazy" />
-                </a>
-              </div>
             </div>
+
             <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
               <span>▹ Top 10 of 2,250+ Teams</span>
             </div>
           </article>
 
           <!-- Research publication -->
-          <article class="card achievement-card reveal">
+          <article class="card achievement-card achievement-card--with-media reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div>
+            <div class="achievement-copy">
               <div class="org">
                 <span>EAI BDCC 2026</span>
                 <span class="date">DEC 2026</span>
@@ -1752,14 +1799,6 @@
               <p class="muted">
                 Developed a multi-agent framework with five specialized agents, integrating NASA DONKI and CelesTrak data for cross-domain space situational awareness and mission analysis.
               </p>
-            </div>
-            <div class="media-gallery media-gallery--two media-gallery--contain" role="group" aria-label="EAI BDCC research publication documents">
-              <a href="assets/images/EAI_BDCC_certificate.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/images/EAI_BDCC_certificate.png" alt="EAI BDCC 2026 conference certificate" loading="lazy" />
-              </a>
-              <a href="assets/images/EAI_BDCC_acceptance.png" target="_blank" rel="noopener noreferrer">
-                <img src="assets/images/EAI_BDCC_acceptance.png" alt="EAI BDCC paper acceptance notice" loading="lazy" />
-              </a>
             </div>
           </article>
         </div>
@@ -2250,6 +2289,78 @@
         { threshold: 0.15 },
       );
       revealEls.forEach((el) => io.observe(el));
+
+      // Turn the supplied image groups into manually controlled carousels.
+      document.querySelectorAll(".media-gallery").forEach((gallery) => {
+        const slides = Array.from(gallery.querySelectorAll(":scope > a"));
+        if (slides.length === 0) return;
+
+        const stage = document.createElement("div");
+        stage.className = "media-carousel__stage";
+        stage.setAttribute("role", "group");
+        stage.setAttribute(
+          "aria-label",
+          gallery.getAttribute("aria-label") || "Images",
+        );
+        slides.forEach((slide, index) => {
+          slide.hidden = index !== 0;
+          stage.appendChild(slide);
+        });
+        gallery.prepend(stage);
+
+        if (slides.length < 2) return;
+
+        gallery.setAttribute("aria-roledescription", "carousel");
+        const previous = document.createElement("button");
+        previous.type = "button";
+        previous.className =
+          "media-carousel__arrow media-carousel__arrow--previous";
+        previous.setAttribute("aria-label", "Previous image");
+        previous.textContent = "←";
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "media-carousel__arrow media-carousel__arrow--next";
+        next.setAttribute("aria-label", "Next image");
+        next.textContent = "→";
+        stage.append(previous, next);
+
+        const dots = document.createElement("div");
+        dots.className = "media-carousel__dots";
+        dots.setAttribute("role", "group");
+        dots.setAttribute("aria-label", "Choose an image");
+        const indicators = slides.map((slide, index) => {
+          const indicator = document.createElement("button");
+          indicator.type = "button";
+          indicator.className = "media-carousel__dot";
+          indicator.setAttribute("aria-label", `Show image ${index + 1}`);
+          indicator.setAttribute(
+            "aria-current",
+            String(index === 0),
+          );
+          indicator.addEventListener("click", () => showSlide(index));
+          dots.appendChild(indicator);
+          return indicator;
+        });
+        gallery.appendChild(dots);
+
+        let currentIndex = 0;
+        function showSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          slides.forEach((slide, slideIndex) => {
+            slide.hidden = slideIndex !== currentIndex;
+            indicators[slideIndex].setAttribute(
+              "aria-current",
+              String(slideIndex === currentIndex),
+            );
+          });
+        }
+
+        previous.addEventListener("click", () =>
+          showSlide(currentIndex - 1),
+        );
+        next.addEventListener("click", () => showSlide(currentIndex + 1));
+      });
 
       // Year (null-safe)
       const yearEl = document.getElementById("year");
