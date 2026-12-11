@@ -8,7 +8,7 @@ A dark, **monochrome** portfolio with a **soft, flowing connected-line backgroun
   - Organic, gently drifting links in teal and lilac
   - Soft light travels along the lines instead of particle sparkles
   - Mouse parallax and subtle scroll-responsive movement
-- 🖼️ Project, competition, and publication photos displayed in responsive galleries
+- 🖼️ Project, competition, and publication photos displayed in responsive carousels
 - 📄 Current resume available for download and in-page preview
 - 🔷 **SpaceKart-inspired design**:
   - Dark theme with neon cyan (`#12E2FF`) accents
