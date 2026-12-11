@@ -1,15 +1,13 @@
 # Dhivya V — Portfolio
 
-A dark, **SpaceKart-inspired** neon cyan portfolio with a **cosmic 3D animated background** built with [Three.js](https://threejs.org/) (loaded from a CDN — no build step or server required).
+A dark, **monochrome** portfolio with a **soft, flowing connected-line background** inspired by [The Illusion of Separateness](https://the-illusion-of-separateness.netlify.app/#edge), built with [Three.js](https://threejs.org/) (loaded from a CDN — no build step or server required).
 
 ## ✨ Features
 
-- 🪐 **Cosmic 3D background** (Three.js):
-  - Additive starfield with twinkling cyan/white stars
-  - Rotating glossy torus knot with a glowing wireframe shell
-  - Drifting wireframe geometric shapes across the page
-  - Mouse parallax camera movement
-  - Scroll-based fade for the hero 3D core
+- 🌊 **Flowing connected-line background** (Three.js):
+  - Organic, gently drifting links in teal and lilac
+  - Soft light travels along the lines instead of particle sparkles
+  - Mouse parallax and subtle scroll-responsive movement
 - 🔷 **SpaceKart-inspired design**:
   - Dark theme with neon cyan (`#12E2FF`) accents
   - Full-screen hero with huge uppercase headline & outlined stroke text
@@ -31,7 +29,7 @@ portfolio/
 ├── dhivya_portfolio_logo.jpeg  # Site icon / logo
 ├── assets/
 │   └── js/
-│       └── animation.js        # Three.js cosmic background animation
+│       └── animation.js        # Three.js neural network background animation
 └── .nojekyll                   # Tells GitHub Pages not to process Jekyll
 ```
 

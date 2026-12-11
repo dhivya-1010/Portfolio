@@ -719,6 +719,148 @@
         border-bottom-color: var(--cyan);
       }
 
+      /* ---------- Achievements ---------- */
+      .achievements-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .achievement-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 230px;
+      }
+      .achievement-card h3 {
+        margin: 12px 0 6px;
+        font-size: 1.15rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .achievement-card .org {
+        font-family: var(--font-mono);
+        color: var(--cyan);
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .achievement-card .date {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .card--placeholder {
+        border: 2px dashed rgba(255, 255, 255, 0.35) !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        position: relative;
+        transition: all 0.25s ease;
+      }
+      .card--placeholder:hover {
+        border-color: var(--cyan) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        transform: translateY(-4px);
+        box-shadow: 0 0 35px rgba(255, 255, 255, 0.2);
+      }
+      .card--placeholder .placeholder-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px dashed var(--cyan);
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+        color: var(--cyan);
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      /* ---------- Coding Profiles ---------- */
+      .coding-grid {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .coding-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .coding-card .score {
+        font-family: var(--font-hero);
+        font-size: 2.3rem;
+        color: #fff;
+        line-height: 1;
+        margin: 12px 0 6px;
+        text-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+      }
+      .coding-card .score-sub {
+        font-family: var(--font-mono);
+        color: var(--cyan);
+        font-size: 0.82rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .coding-card ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .coding-card ul li {
+        margin-bottom: 4px;
+      }
+
+      /* ---------- Education & Certifications ---------- */
+      .edu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      }
+      .edu-card h3 {
+        margin: 10px 0 4px;
+        font-size: 1.18rem;
+        text-transform: uppercase;
+      }
+      .edu-card .school {
+        color: var(--cyan);
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        margin-bottom: 10px;
+      }
+      .edu-card .score-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 700;
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        margin-top: 8px;
+      }
+      .cert-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .cert-card {
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cert-card h4 {
+        margin: 8px 0 4px;
+        font-size: 1.05rem;
+      }
+      .cert-card .issuer {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--cyan);
+      }
+      .cert-card .date {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-family: var(--font-mono);
+        margin-top: 6px;
+      }
+
       /* ---------- Experience / Accordion ---------- */
       .acc {
         border: 2px solid var(--border);
@@ -859,7 +1001,11 @@
         }
         .projects-grid,
         .about-grid,
-        .contact-grid {
+        .contact-grid,
+        .achievements-grid,
+        .coding-grid,
+        .edu-grid,
+        .cert-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -905,6 +1051,9 @@
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#coding">Coding</a>
+          <a href="#education">Education</a>
           <a href="#resume">Resume</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -932,6 +1081,9 @@
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#coding">Coding</a>
+          <a href="#education">Education &amp; Certs</a>
           <a href="#resume">Resume</a>
           <a href="#contact">Contact</a>
         </div>
@@ -944,8 +1096,7 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="hero-tag"
-              ><span class="dot"></span> Engineer • Creator • Problem
-              Solver</span
+              ><span class="dot"></span> B.E. CSE • Sri Eshwar • 3,700+ Problems Solved</span
             >
             <h1 class="reveal">
               Hi, I'm <span class="fill">DHIVYA</span><br />
@@ -953,9 +1104,7 @@
               <span class="outline">engineer</span>
             </h1>
             <p class="reveal reveal-delay-1">
-              Turning logic into solutions — from DSA and robotics to AI/ML, web
-              development, content writing, and freelance work that delivers
-              real impact.
+              Turning logic and deep algorithms into high-impact systems — from 3,700+ competitive programming challenges and autonomous ROS2 rovers to multi-agent AI frameworks (AMDSF, AgentX), and full-stack solutions at Movate &amp; RAMPeX.
             </p>
             <div class="hero-cta reveal reveal-delay-2">
               <a href="DHIVYA V RESUME.pdf" class="btn btn--solid" download>
@@ -984,7 +1133,7 @@
                 </svg>
                 See Projects
               </a>
-              <span class="btn btn--ghost" style="background: transparent">
+              <a href="#achievements" class="btn btn--ghost" style="background: rgba(255, 255, 255, 0.05)">
                 <svg
                   viewBox="0 0 24 24"
                   width="18"
@@ -993,37 +1142,35 @@
                   stroke="currentColor"
                   stroke-width="2"
                 >
-                  <path d="M20 6L9 17l-5-5" />
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v3h10v-3c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34M7 4h10v6a5 5 0 0 1-10 0V4z" />
                 </svg>
-                Available for freelance
-              </span>
+                Achievements
+              </a>
             </div>
           </div>
 
           <div class="hero-panel reveal reveal-delay-2">
-            <div class="badge">Focus • Build • Share</div>
-            <h3>Crafting thoughtful digital experiences</h3>
+            <div class="badge">Focus • Build • Scale</div>
+            <h3>Crafting resilient intelligent systems</h3>
             <p>
-              From robotics and computer vision to polished web products, I
-              enjoy turning ideas into work that feels sharp, fast, and
-              memorable.
+              Combining rigorous algorithmic problem solving with real-world decision intelligence, autonomous perception, and production full-stack engineering.
             </p>
             <div class="hero-metrics">
               <div class="hero-metric">
-                <strong>5+</strong>
-                <span>hands-on projects</span>
+                <strong>3,700+</strong>
+                <span>Problems Solved</span>
               </div>
               <div class="hero-metric">
-                <strong>3+</strong>
-                <span>core domains</span>
+                <strong>8.63</strong>
+                <span>B.E. CSE CGPA</span>
               </div>
               <div class="hero-metric">
-                <strong>∞</strong>
-                <span>curiosity</span>
+                <strong>Top 6 / 10</strong>
+                <span>National Hackathons</span>
               </div>
               <div class="hero-metric">
-                <strong>24/7</strong>
-                <span>learning mode</span>
+                <strong>2</strong>
+                <span>Industry Internships</span>
               </div>
             </div>
           </div>
@@ -1035,20 +1182,10 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-stroke"
-          >DSA<span class="c"> ▸ </span>Robotics<span class="c"> ▸ </span>AI /
-          ML<span class="c"> ▸ </span>MERN<span class="c"> ▸ </span>Content<span
-            class="c"
-          >
-            ▸ </span
-          >Freelance<span class="c"> ▸ </span></span
+          >DSA (3,700+ Solved)<span class="c"> ▸ </span>Multi-Agent AI<span class="c"> ▸ </span>Robotics &amp; ROS2<span class="c"> ▸ </span>Decision Intelligence<span class="c"> ▸ </span>Spring Boot &amp; React<span class="c"> ▸ </span>Computer Vision<span class="c"> ▸ </span>AWS Cloud<span class="c"> ▸ </span>GitHub Foundations<span class="c"> ▸ </span></span
         >
         <span class="marquee-stroke"
-          >DSA<span class="c"> ▸ </span>Robotics<span class="c"> ▸ </span>AI /
-          ML<span class="c"> ▸ </span>MERN<span class="c"> ▸ </span>Content<span
-            class="c"
-          >
-            ▸ </span
-          >Freelance<span class="c"> ▸ </span></span
+          >DSA (3,700+ Solved)<span class="c"> ▸ </span>Multi-Agent AI<span class="c"> ▸ </span>Robotics &amp; ROS2<span class="c"> ▸ </span>Decision Intelligence<span class="c"> ▸ </span>Spring Boot &amp; React<span class="c"> ▸ </span>Computer Vision<span class="c"> ▸ </span>AWS Cloud<span class="c"> ▸ </span>GitHub Foundations<span class="c"> ▸ </span></span
         >
       </div>
     </div>
@@ -1062,20 +1199,26 @@
             The <span class="outline">engineer</span> &amp; creator
           </h2>
           <p class="reveal lead" style="max-width: 560px">
-            I'm an <strong class="cyan">aspiring engineer</strong> driven by
-            curiosity and consistency, with a strong foundation in problem
-            solving, robotics, and artificial intelligence. I enjoy building
-            systems that blend logic, creativity, and real-world impact — from
-            algorithms and robots to content and code.
+            I'm <strong class="cyan">DHIVYA V</strong>, a Computer Science and Engineering student at <strong class="cyan">Sri Eshwar College of Engineering</strong> (CGPA: 8.63 upto 4th sem). Driven by relentless curiosity and disciplined consistency, I have solved <strong class="cyan">over 3,700 coding problems</strong> across SkillRack, LeetCode, CodeChef, HackerRank, and Codeforces.
+          </p>
+          <p class="reveal lead" style="max-width: 560px; margin-top: -12px;">
+            My technical experience spans industry internships in <strong class="cyan">Decision Intelligence at Movate</strong> (urban parking optimization) and <strong class="cyan">Full-Stack development at RAMPeX</strong> (Java Spring Boot, React, MySQL), along with building autonomous excavation rovers at IIT Madras and published authorship.
           </p>
           <div class="skill-list reveal reveal-delay-1">
-            <span class="chip">DSA &amp; Competitive Programming</span>
+            <span class="chip">C++</span>
+            <span class="chip">Java</span>
+            <span class="chip">Python</span>
+            <span class="chip">SQL</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">DSA (3,700+ Solved)</span>
+            <span class="chip">Multi-Agent AI &amp; LLMs</span>
             <span class="chip">Robotics &amp; ROS2</span>
-            <span class="chip">AI / Machine Learning</span>
-            <span class="chip">MERN</span>
-            <span class="chip">Computer Vision</span>
-            <span class="chip">Content Writing</span>
-            <span class="chip">Freelancing</span>
+            <span class="chip">Computer Vision &amp; PyTorch</span>
+            <span class="chip">React &amp; Spring Boot</span>
+            <span class="chip">Node.js &amp; MongoDB</span>
+            <span class="chip">AWS Cloud Practitioner</span>
+            <span class="chip">GitHub Foundations</span>
+            <span class="chip">Streamlit &amp; Figma</span>
           </div>
         </div>
         <div class="card reveal reveal-delay-2">
@@ -1083,7 +1226,7 @@
           <span class="corner tr"></span>
           <span class="corner bl"></span>
           <span class="corner br"></span>
-          <div class="badge">What I'm focusing on</div>
+          <div class="badge">Core Focus Areas</div>
           <h3
             style="
               margin: 0.7rem 0 0.6rem;
@@ -1091,25 +1234,26 @@
               letter-spacing: 0.02em;
             "
           >
-            Building strong fundamentals
+            Engineering Excellence
           </h3>
           <p class="muted">
-            Solving meaningful problems, and creating work that speaks for
-            itself.
+            Solving hard problems across algorithms, intelligence, and scalable systems.
           </p>
           <div
             style="height: 1px; background: var(--border); margin: 16px 0"
           ></div>
           <ul class="f-list">
             <li>
-              Improving DSA, MERN, logic building, and competitive programming
-              consistency
+              <strong>Advanced Algorithms &amp; Speed:</strong> 1,900+ problems on SkillRack (Rank 3995), 1,100+ on CodeChef (Rating 1151), 500+ on LeetCode (Rating 1625), 5★ SQL on HackerRank.
             </li>
             <li>
-              Developing robotics and AI systems with real-world relevance
+              <strong>Decision Intelligence &amp; Autonomous AI:</strong> Architecting multi-agent frameworks (AMDSF) for space mission feasibility and LLM workflow pipelines (AgentX).
             </li>
             <li>
-              Creating impactful content and delivering quality freelance work
+              <strong>Industry Full-Stack &amp; Scalability:</strong> Spring Boot, React, and MySQL for enterprise smart parking systems with atomic transaction management.
+            </li>
+            <li>
+              <strong>Robotics &amp; Autonomous Perception:</strong> ROS2 rover development, monocular depth estimation (Ignus A3D), and sensor integration at IIT Madras.
             </li>
           </ul>
         </div>
@@ -1124,28 +1268,86 @@
           Selected <span class="outline">projects</span>
         </h2>
         <p class="reveal lead" style="max-width: 560px">
-          A selection of my technical and creative work. More on my
-          <a href="https://github.com/dhivya-1010" class="cyan" target="_blank"
+          A selection of autonomous systems, multi-agent frameworks, perception models, and full-stack engineering. More on my
+          <a href="https://github.com/Dhivya1010" class="cyan" target="_blank"
             >GitHub</a
           >.
         </p>
 
         <div class="grid projects-grid">
+          <!-- AMDSF (From Resume) -->
           <article class="card project reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Featured</div>
-            <h3>IGNUS A3D — Monocular Depth Estimation</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="badge">Featured • SpaceTech AI</div>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">SEP 2026</span>
+            </div>
+            <h3>AMDSF — Space Mission Decision Support</h3>
             <p class="muted">
-              A real-time perception system that estimates depth from a single
-              RGB camera using deep learning models, aimed at enhancing robotic
-              navigation and situational awareness.
+              Agentic Multi-Domain Space Mission Decision Support Framework. A multi-agent AI architecture for integrated space mission risk analysis, orbital feasibility assessment, and launch-window decision support.
+            </p>
+            <div class="tags">
+              <span class="chip">Multi-Agent AI</span>
+              <span class="chip">Decision Intelligence</span>
+              <span class="chip">LLM Pipelines</span>
+              <span class="chip">Python</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://github.com/Dhivya1010"
+                class="cyan"
+                target="_blank"
+                >GitHub</a
+              >
+            </div>
+          </article>
+
+          <!-- AgentX (From Resume) -->
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="badge">Autonomous Agents</div>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">JAN 2026</span>
+            </div>
+            <h3>AgentX — Multimodal AI Workflow Orchestration</h3>
+            <p class="muted">
+              AI-powered autonomous workflow automation integrating Gmail, Google Calendar, and Notion using LLM pipelines, prompt graphs, and real-time audio transcription.
+            </p>
+            <div class="tags">
+              <span class="chip">Multimodal AI</span>
+              <span class="chip">LLM Pipelines</span>
+              <span class="chip">Real-Time Transcription</span>
+              <span class="chip">Workflow Automation</span>
+            </div>
+            <div class="meta">
+              <a
+                href="https://github.com/Dhivya1010"
+                class="cyan"
+                target="_blank"
+                >GitHub</a
+              >
+            </div>
+          </article>
+
+          <!-- Ignus A3D (From Resume) -->
+          <article class="card project reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="badge">National Hackathon • CV</div>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">JUN 2025</span>
+            </div>
+            <h3>Ignus A3D — Caterpillar Tech Challenge</h3>
+            <p class="muted">
+              Monocular depth estimation using RGB camera images for autonomous vehicle applications benchmarked on KITTI and NYUv2 datasets, enabling 3D scene geometry without expensive LiDAR sensors.
             </p>
             <div class="tags">
               <span class="chip">Computer Vision</span>
               <span class="chip">Deep Learning</span>
-              <span class="chip">MiDaS</span>
-              <span class="chip">Python</span>
+              <span class="chip">KITTI &amp; NYUv2</span>
+              <span class="chip">PyTorch</span>
             </div>
             <div class="meta">
               <a
@@ -1158,20 +1360,19 @@
                 href="https://github.com/dhivya-1010/MonocularDepth.git"
                 class="cyan"
                 target="_blank"
-                >Source</a
+                >GitHub</a
               >
             </div>
           </article>
 
+          <!-- GrindMap -->
           <article class="card project reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Web App</div>
-            <h3>GrindMap</h3>
+            <div class="badge">Web Application</div>
+            <h3>GrindMap — Productivity &amp; Coding Tracker</h3>
             <p class="muted">
-              A productivity-focused web app to track coding progress across
-              platforms — activity tracking, streak monitoring, and performance
-              insights, with an interactive React UI.
+              A productivity-focused web app to track coding progress across platforms — activity tracking, streak monitoring, and performance insights, with an interactive React UI.
             </p>
             <div class="tags">
               <span class="chip">React</span>
@@ -1184,26 +1385,28 @@
                 href="https://grindmap-v2.vercel.app/"
                 class="cyan"
                 target="_blank"
-                >Live</a
+                >Live App</a
               >
             </div>
           </article>
 
+          <!-- Autonomous Rover Project -->
           <article class="card project reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Robotics</div>
-            <h3>Autonomous Rover Project</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="badge">Robotics Finalist • IIT Madras</div>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);">JAN 2026</span>
+            </div>
+            <h3>Autonomous Excavation Rover — Saastra 2026</h3>
             <p class="muted">
-              Designed and developed a rover system focusing on movement
-              control, sensor integration, and robotic workflows using ROS2
-              concepts.
+              Designed and built an autonomous excavation rover system focusing on movement control, sensor integration, robotic workflows, and obstacle navigation using ROS2 at IIT Madras.
             </p>
             <div class="tags">
               <span class="chip">Robotics</span>
               <span class="chip">ROS2</span>
               <span class="chip">Sensors</span>
-              <span class="chip">Python</span>
+              <span class="chip">Autonomous Control</span>
             </div>
             <div class="meta">
               <a
@@ -1215,15 +1418,14 @@
             </div>
           </article>
 
+          <!-- Silexa -->
           <article class="card project reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div class="badge">AI / ML</div>
             <h3>Silexa — Hand Gesture Recognition</h3>
             <p class="muted">
-              A computer vision based hand gesture recognition system using
-              CNNs, capable of identifying static hand gestures from live camera
-              input.
+              A computer vision based hand gesture recognition system using CNNs, capable of identifying static hand gestures in real-time from live camera feeds.
             </p>
             <div class="tags">
               <span class="chip">Machine Learning</span>
@@ -1232,19 +1434,18 @@
               <span class="chip">Python</span>
             </div>
             <div class="meta">
-              <a href="#" class="cyan">Demo</a>
+              <a href="https://github.com/Dhivya1010" class="cyan" target="_blank">Source</a>
             </div>
           </article>
 
+          <!-- "Limited Edition" -->
           <article class="card project reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Creative Writing</div>
+            <div class="badge">Publication</div>
             <h3>"Limited Edition" — Author</h3>
             <p class="muted">
-              Authored a book showcasing creative writing, storytelling, and
-              original thought, reflecting strong communication and content
-              creation skills.
+              Authored a published book showcasing creative writing, storytelling, and original thought, reflecting strong communication and content creation skills.
             </p>
             <div class="tags">
               <span class="chip">Content Writing</span>
@@ -1264,151 +1465,577 @@
       </div>
     </section>
 
-    <!-- ================= EXPERIENCE ================= -->
+    <!-- ================= EXPERIENCE & INTERNSHIPS ================= -->
     <section id="experience" class="section">
       <div class="container">
-        <div class="sec-label reveal">Journey</div>
+        <div class="sec-label reveal">Journey &amp; Experience</div>
         <h2 class="sec-title reveal">
-          Experience &amp; <span class="outline">growth</span>
+          Work &amp; <span class="outline">growth</span>
         </h2>
         <p class="reveal lead" style="max-width: 560px">
-          A quick timeline of my learning journey, hands-on work, and skill
-          development.
+          Industry internships, deep technical problem solving, and hands-on system building.
         </p>
 
         <div class="reveal">
+          <!-- Movate Internship -->
           <details class="acc" open>
             <summary class="acc-head">
               <div>
-                <strong>DSA &amp; Competitive Programming Learner</strong>
-                <div class="where">Self-Driven Practice • 2022 — Present</div>
-              </div>
-              <span class="arrow">+</span>
-            </summary>
-            <div class="acc-body">
-              <ul>
-                <li>
-                  Consistently practicing Data Structures and Algorithms using
-                  Python and C++.
-                </li>
-                <li>
-                  Solving problems on competitive platforms to strengthen logic
-                  and efficiency.
-                </li>
-                <li>
-                  Focused on optimizing solutions with better time and space
-                  complexity.
-                </li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="acc">
-            <summary class="acc-head">
-              <div>
-                <strong>Robotics &amp; ROS2 Enthusiast</strong>
-                <div class="where">
-                  Academic &amp; Project-Based Learning • 2023 — Present
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                  <strong>Movate — Decision Intelligence Internship</strong>
+                  <span class="badge" style="font-size: 0.7rem; padding: 0.2rem 0.55rem;">Industry Internship</span>
                 </div>
+                <div class="where">Movate • JUL 2026</div>
               </div>
               <span class="arrow">+</span>
             </summary>
             <div class="acc-body">
+              <p style="color: var(--text); font-weight: 500; margin-bottom: 10px;">
+                Developed a data-driven urban parking optimization solution by integrating OpenStreetMap and UK Department for Transport (DfT) traffic datasets.
+              </p>
               <ul>
                 <li>
-                  Worked with robotics fundamentals and ROS2 for building
-                  modular robotic systems.
+                  Integrated and preprocessed heterogeneous geospatial data from OpenStreetMap alongside UK DfT traffic flow statistics for metropolitan zones.
                 </li>
                 <li>
-                  Explored perception, sensor integration, and basic control
-                  workflows.
+                  Engineered predictive decision-intelligence heuristics and spatial algorithms to evaluate occupancy dynamics, peak congestion intervals, and driver routing efficiency.
                 </li>
                 <li>
-                  Developed strong debugging skills and system-level thinking.
+                  Formulated actionable parking space allocation strategies to minimize traffic idle times and urban carbon emissions.
                 </li>
               </ul>
+              <div class="tags" style="margin-top: 12px;">
+                <span class="chip">Decision Intelligence</span>
+                <span class="chip">OpenStreetMap</span>
+                <span class="chip">UK DfT Datasets</span>
+                <span class="chip">Python</span>
+                <span class="chip">Spatial Analytics</span>
+              </div>
             </div>
           </details>
 
-          <details class="acc">
+          <!-- RAMPeX Internship -->
+          <details class="acc" open>
             <summary class="acc-head">
               <div>
-                <strong>AI / ML &amp; Computer Vision Developer</strong>
-                <div class="where">
-                  Projects &amp; Experiments • 2023 — Present
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                  <strong>RAMPeX Technologies — SpringBoot with React Internship</strong>
+                  <span class="badge" style="font-size: 0.7rem; padding: 0.2rem 0.55rem;">Industry Internship</span>
                 </div>
+                <div class="where">RAMPeX Technologies • JUN 2026</div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <p style="color: var(--text); font-weight: 500; margin-bottom: 10px;">
+                Developed a full-stack smart parking management system using Java Spring Boot, React, and MySQL, streamlining slot management and booking.
+              </p>
+              <ul>
+                <li>
+                  Engineered clean, secure RESTful API architectures using Java Spring Boot and Hibernate ORM for seamless booking lifecycle operations.
+                </li>
+                <li>
+                  Built a responsive, dynamic single-page dashboard in React with real-time slot vacancy updates, user authentication, and interactive reservation workflows.
+                </li>
+                <li>
+                  Designed and optimized relational MySQL database schemas with atomic transactional locks to eliminate double-booking concurrency bugs.
+                </li>
+              </ul>
+              <div class="tags" style="margin-top: 12px;">
+                <span class="chip">Java</span>
+                <span class="chip">Spring Boot</span>
+                <span class="chip">React</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">REST APIs</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Competitive Programming Journey -->
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>Competitive Programming &amp; Algorithmic Mastery</strong>
+                <div class="where">SkillRack, LeetCode, CodeChef, HackerRank • 2022 — Present</div>
               </div>
               <span class="arrow">+</span>
             </summary>
             <div class="acc-body">
               <ul>
                 <li>
-                  Built AI/ML and computer vision projects using CNNs and
-                  OpenCV.
+                  Solved <strong>3,700+ problems</strong> across platforms (1,900+ SkillRack, 1,100+ CodeChef, 500+ LeetCode, HackerRank 5★ SQL).
                 </li>
                 <li>
-                  Handled data preprocessing, model training, and accuracy
-                  improvement.
+                  Ranked 3995 on SkillRack with 12 certifications and 450+ bronze medals; global rating 1625 on LeetCode.
                 </li>
                 <li>
-                  Applied ML techniques to solve real-world and academic problem
-                  statements.
+                  Focused on optimal time-and-space complexity across Graph Theory, Dynamic Programming, Trees, and greedy paradigms.
                 </li>
               </ul>
             </div>
           </details>
 
+          <!-- Robotics & ROS2 -->
           <details class="acc">
             <summary class="acc-head">
               <div>
-                <strong>Web Development Learner</strong>
-                <div class="where">
-                  Personal &amp; Academic Projects • 2022 — Present
-                </div>
+                <strong>Robotics &amp; Autonomous Systems Engineering</strong>
+                <div class="where">Caterpillar Autonomy Challenge • Saastra 2026 • 2023 — Present</div>
               </div>
               <span class="arrow">+</span>
             </summary>
             <div class="acc-body">
               <ul>
                 <li>
-                  Built responsive websites using HTML, CSS, and JavaScript.
+                  National Finalist in building an autonomous excavation rover at IIT Madras (Saastra 2026).
                 </li>
                 <li>
-                  Focused on clean UI, usability, and basic performance
-                  optimization.
+                  Implemented ROS2 modular nodes, camera perception pipelines, sensor integration, and real-time movement workflows.
                 </li>
                 <li>
-                  Integrated web projects with backend logic and APIs where
-                  required.
+                  Conducted extensive physical debugging, hardware-software coordination, and motor control telemetry.
                 </li>
               </ul>
             </div>
           </details>
 
+          <!-- AI / ML & Agentic Systems -->
           <details class="acc">
             <summary class="acc-head">
               <div>
-                <strong>Content Writer &amp; Freelancer</strong>
-                <div class="where">Independent Work • 2021 — Present</div>
+                <strong>AI / ML &amp; Multi-Agent Systems Developer</strong>
+                <div class="where">Research &amp; Production Architectures • 2023 — Present</div>
               </div>
               <span class="arrow">+</span>
             </summary>
             <div class="acc-body">
               <ul>
                 <li>
-                  Created technical and non-technical content with a strong
-                  storytelling approach.
+                  Built multi-agent frameworks (AMDSF) for space mission risk analysis and launch feasibility assessment.
                 </li>
                 <li>
-                  Worked with clients on freelance projects, handling
-                  communication and deadlines.
+                  Architected AgentX: an autonomous multimodal orchestration system bridging Gmail, Notion, and Google Calendar.
                 </li>
                 <li>
-                  Improved adaptability, consistency, and client-facing skills.
+                  Created computer vision deep learning pipelines for monocular depth estimation (Ignus A3D on KITTI/NYUv2) and gesture recognition (Silexa).
                 </li>
               </ul>
             </div>
           </details>
+
+          <!-- Creative Writing & Authorship -->
+          <details class="acc">
+            <summary class="acc-head">
+              <div>
+                <strong>Published Author &amp; Unstop Campus Champion</strong>
+                <div class="where">Independent Work &amp; Community • 2021 — Present</div>
+              </div>
+              <span class="arrow">+</span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li>
+                  Authored and published the book <em>"Limited Edition"</em>, demonstrating creative storytelling, clarity, and written expression.
+                </li>
+                <li>
+                  Selected as official Unstop Campus Champion 2026, leading technical events, hackathon engagement, and peer mentoring.
+                </li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Honors &amp; Awards</div>
+        <h2 class="sec-title reveal">
+          Key <span class="outline">achievements</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 580px">
+          National hackathons, competitive recognitions, and leadership appointments — with ready placeholders for upcoming milestones.
+        </p>
+
+        <div class="grid achievements-grid">
+          <!-- Achievement 1: Unstop Campus Champion -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="org">
+                <span>Unstop</span>
+                <span class="date">SEP 2026</span>
+              </div>
+              <div class="badge">Campus Leadership</div>
+              <h3>Unstop Campus Champion – 2026</h3>
+              <p class="muted">
+                Selected as the official campus representative for Unstop. Driving student engagement in national tech contests, competitive coding challenges, and hackathon opportunities.
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Role: Official Campus Representative</span>
+            </div>
+          </article>
+
+          <!-- Achievement 2: Caterpillar Autonomy Challenge -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="org">
+                <span>IIT Madras &amp; Caterpillar</span>
+                <span class="date">JAN 2026</span>
+              </div>
+              <div class="badge">National Finalist</div>
+              <h3>Caterpillar Autonomy Challenge — Saastra 2026</h3>
+              <p class="muted">
+                Finalist in designing and building a functional autonomous excavation rover conducted at IIT Madras, mastering ROS2 robotics navigation and sensor integration.
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Venue: IIT Madras • Finalist</span>
+            </div>
+          </article>
+
+          <!-- Achievement 3: NEC IIT Bombay -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="org">
+                <span>IIT Bombay</span>
+                <span class="date">NOV 2025</span>
+              </div>
+              <div class="badge">All-India Rank 6</div>
+              <h3>6th Rank at National Entrepreneurship Challenge</h3>
+              <p class="muted">
+                Secured Top 6 rank among 530+ competing teams from institutions across India. Shortlisted for the final grand showcase round at IIT Bombay.
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Top 6 of 530+ Teams Nationwide</span>
+            </div>
+          </article>
+
+          <!-- Achievement 4: MSME Idea Hackathon -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="org">
+                <span>Ministry of MSME</span>
+                <span class="date">AUG 2025</span>
+              </div>
+              <div class="badge">Govt. Recommendation</div>
+              <h3>MSME Idea Hackathon 5.0</h3>
+              <p class="muted">
+                Project idea shortlisted and officially recommended under the prestigious MSME Idea Hackathon 5.0 for technological novelty and potential commercial viability.
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Shortlisted &amp; Recommended</span>
+            </div>
+          </article>
+
+          <!-- Achievement 5: Caterpillar Tech-A-Thon -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="org">
+                <span>Caterpillar Inc.</span>
+                <span class="date">JUN 2025</span>
+              </div>
+              <div class="badge">Top 10 Nationwide</div>
+              <h3>Caterpillar Tech-A-Thon 2025</h3>
+              <p class="muted">
+                Ranked in the Top 10 among 2,250+ teams across India. Shortlisted for the final evaluation round at Caterpillar Inc. for computer vision based depth perception.
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Top 10 of 2,250+ Teams</span>
+            </div>
+          </article>
+
+          <!-- ========================================================================= -->
+          <!-- ACHIEVEMENT PLACEHOLDER 1: Duplicate or edit this card to add a new achievement -->
+          <!-- ========================================================================= -->
+          <article class="card achievement-card card--placeholder reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="placeholder-icon">+</div>
+              <div class="org">
+                <span>[Host Organization / Event Name]</span>
+                <span class="date">[Month Year]</span>
+              </div>
+              <div class="badge" style="border-style: dashed; background: rgba(255, 255, 255, 0.08);">+ Add Achievement</div>
+              <h3>[Your Next Achievement / Hackathon Title]</h3>
+              <p class="muted">
+                [Add description here — e.g., Winner, Runner-Up, or Finalist among X teams, technical solution showcased, and key impact generated.]
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Status: [Upcoming / Won / Shortlisted]</span>
+            </div>
+          </article>
+
+          <!-- ========================================================================= -->
+          <!-- ACHIEVEMENT PLACEHOLDER 2: Duplicate or edit this card to add another milestone -->
+          <!-- ========================================================================= -->
+          <article class="card achievement-card card--placeholder reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="placeholder-icon">+</div>
+              <div class="org">
+                <span>[Conference / Institute / Platform]</span>
+                <span class="date">[Month Year]</span>
+              </div>
+              <div class="badge" style="border-style: dashed; background: rgba(255, 255, 255, 0.08);">+ Add Milestone</div>
+              <h3>[Research Paper / Patent / Fellowship]</h3>
+              <p class="muted">
+                [Add description here — e.g., Paper published in IEEE/Springer, patent filed, open-source milestone, or academic award.]
+              </p>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Category: [Research / Open-Source / Award]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CODING PROFILES ================= -->
+    <section id="coding" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Competitive Programming</div>
+        <h2 class="sec-title reveal">
+          Coding <span class="outline">profiles</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 580px">
+          Disciplined, high-volume problem solving with over <strong class="cyan">3,700 problems solved</strong> across leading algorithmic platforms.
+        </p>
+
+        <div class="grid coding-grid">
+          <!-- SkillRack -->
+          <article class="card coding-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="badge">Primary Platform</div>
+              <div class="score">1,900+</div>
+              <div class="score-sub">Problems Solved</div>
+              <ul>
+                <li><strong>12</strong> Certificates Earned</li>
+                <li><strong>450+</strong> Bronze Medals</li>
+                <li>Ranking: <strong>3,995</strong></li>
+              </ul>
+            </div>
+            <div class="meta" style="margin-top: 16px;">
+              <span class="cyan">Profile: Dhivya V</span>
+            </div>
+          </article>
+
+          <!-- LeetCode -->
+          <article class="card coding-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="badge">Global Coding</div>
+              <div class="score">500+</div>
+              <div class="score-sub">Problems Solved</div>
+              <ul>
+                <li>Contest Rating: <strong>1,625</strong></li>
+                <li>Global Level Ranking: <strong>1,14,718</strong></li>
+                <li>DSA &amp; Complex Problem Solving</li>
+              </ul>
+            </div>
+            <div class="meta" style="margin-top: 16px;">
+              <span class="cyan">Profile: Dhivya V</span>
+            </div>
+          </article>
+
+          <!-- CodeChef -->
+          <article class="card coding-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="badge">Competitive Contests</div>
+              <div class="score">1,100+</div>
+              <div class="score-sub">Problems Solved</div>
+              <ul>
+                <li>Rating: <strong>1,151</strong></li>
+                <li>Global Ranking: <strong>124,498</strong></li>
+                <li>Active Contest Participant</li>
+              </ul>
+            </div>
+            <div class="meta" style="margin-top: 16px;">
+              <span class="cyan">Profile: Dhivya V</span>
+            </div>
+          </article>
+
+          <!-- HackerRank -->
+          <article class="card coding-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="badge">Language Badges</div>
+              <div class="score">5★ SQL</div>
+              <div class="score-sub">Advanced Badges</div>
+              <ul>
+                <li><strong>5 Star</strong> in SQL</li>
+                <li><strong>4 Star</strong> in Java</li>
+                <li><strong>3 Star</strong> in C</li>
+              </ul>
+            </div>
+            <div class="meta" style="margin-top: 16px;">
+              <span class="cyan">Profile: Dhivya V</span>
+            </div>
+          </article>
+
+          <!-- Codeforces -->
+          <article class="card coding-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div>
+              <div class="badge">Speed &amp; Accuracy</div>
+              <div class="score">100+</div>
+              <div class="score-sub">Problems Solved</div>
+              <ul>
+                <li>Contest Rating: <strong>867</strong></li>
+                <li>Timed Competitive Contests</li>
+                <li>Algorithmic Optimization</li>
+              </ul>
+            </div>
+            <div class="meta" style="margin-top: 16px;">
+              <span class="cyan">Profile: Dhivya V</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION & CERTIFICATIONS ================= -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Academics &amp; Credentials</div>
+        <h2 class="sec-title reveal">
+          Education &amp; <span class="outline">certifications</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 580px">
+          Academic foundations and industry-recognized professional credentials.
+        </p>
+
+        <!-- Education Grid -->
+        <h3 class="reveal" style="text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.1rem; margin-bottom: 18px; color: var(--cyan);">
+          Academic Journey
+        </h3>
+        <div class="grid edu-grid" style="margin-bottom: 48px;">
+          <!-- College -->
+          <article class="card edu-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">2024 — 2028 (Pursuing)</div>
+            <h3>B.E. Computer Science and Engineering</h3>
+            <div class="school">Sri Eshwar College of Engineering</div>
+            <p class="muted">
+              Deep curriculum in algorithms, system architecture, database systems, and autonomous robotics rovers.
+            </p>
+            <div class="score-pill">CGPA: 8.63 (upto 4th Sem)</div>
+          </article>
+
+          <!-- HSC -->
+          <article class="card edu-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">2022 — 2024</div>
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <div class="school">Government Hr Sec School, Vadasithur</div>
+            <p class="muted">
+              Academic focus on Mathematics, Physics, Chemistry, and Computer Science with high distinction.
+            </p>
+            <div class="score-pill">Score: 95.5%</div>
+          </article>
+
+          <!-- SSLC -->
+          <article class="card edu-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">2021 — 2022</div>
+            <h3>Secondary School Leaving Certificate (SSLC)</h3>
+            <div class="school">Government Hr Sec School, Vadasithur</div>
+            <p class="muted">
+              Foundational secondary education with top honors across science and mathematics.
+            </p>
+            <div class="score-pill">Score: 97.0%</div>
+          </article>
+        </div>
+
+        <!-- Certifications Grid -->
+        <h3 class="reveal" style="text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.1rem; margin-bottom: 18px; color: var(--cyan);">
+          Certifications &amp; Badges
+        </h3>
+        <div class="grid cert-grid">
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Cloud Credential</div>
+            <h4>AWS Certified Cloud Practitioner</h4>
+            <div class="issuer">Amazon Web Services (Foundational)</div>
+            <p class="muted" style="font-size: 0.88rem; margin-top: 6px;">
+              Core AWS services, security, architecture principles, and cloud economics.
+            </p>
+          </article>
+
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">DevOps &amp; Git</div>
+            <h4>GitHub Foundations</h4>
+            <div class="issuer">GitHub</div>
+            <p class="muted" style="font-size: 0.88rem; margin-top: 6px;">
+              Git fundamentals, branch management, collaborative pull requests, and CI/CD automation.
+            </p>
+          </article>
+
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Database Systems</div>
+            <h4>SQL (Intermediate)</h4>
+            <div class="issuer">HackerRank</div>
+            <div class="date">MAY 2025</div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Interview Preparation</div>
+            <h4>Top DBMS Interview Questions</h4>
+            <div class="issuer">CodeChef</div>
+            <div class="date">FEB 2025</div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Object-Oriented Programming</div>
+            <h4>Java Programming</h4>
+            <div class="issuer">SkillRack</div>
+            <div class="date">DEC 2024</div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="badge">Core Software Engineering</div>
+            <h4>Java Programming Course</h4>
+            <div class="issuer">Infosys SpringBoard</div>
+            <div class="date">NOV 2024</div>
+          </article>
         </div>
       </div>
     </section>
@@ -1480,8 +2107,7 @@
             Let's work <span class="outline">together</span>
           </h2>
           <p class="reveal lead" style="max-width: 460px">
-            Tell me about your project, timeline, and goals. I usually reply
-            within 24 hours.
+            Open for software engineering opportunities, research collaborations, hackathons, and innovative freelance projects.
           </p>
           <div class="card reveal reveal-delay-1">
             <span class="corner tl"></span><span class="corner tr"></span>
@@ -1497,8 +2123,11 @@
             >
               Email
             </div>
-            <div style="font-weight: 700; font-size: 1.1rem">
-              dhivya.writess@gmail.com
+            <div style="font-weight: 700; font-size: 1.05rem; word-break: break-all;">
+              <a href="mailto:dhivya.v2024cse@sece.ac.in" class="cyan">dhivya.v2024cse@sece.ac.in</a>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--muted); margin-top: 3px;">
+              <a href="mailto:dhivya.writess@gmail.com" style="color: var(--muted)">dhivya.writess@gmail.com</a>
             </div>
             <div
               style="height: 1px; background: var(--border); margin: 14px 0"
@@ -1512,9 +2141,62 @@
                 letter-spacing: 0.12em;
               "
             >
-              Social
+              Phone
+            </div>
+            <div style="font-weight: 700; font-size: 1.05rem;">
+              <a href="tel:+919385567633" class="cyan">+91 9385567633</a>
+            </div>
+            <div
+              style="height: 1px; background: var(--border); margin: 14px 0"
+            ></div>
+            <div
+              class="muted"
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+              "
+            >
+              Social &amp; Profiles
             </div>
             <div class="social-row">
+              <a
+                class="chip"
+                href="https://github.com/Dhivya1010"
+                target="_blank"
+                aria-label="GitHub"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.6-.7 1.6-.7.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"
+                  />
+                </svg>
+                GitHub (Dhivya1010)
+              </a>
+              <a
+                class="chip"
+                href="https://www.linkedin.com/in/dhivya-v-085313314/"
+                target="_blank"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h4v12H3zM9 8.98h3.8v1.6h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.6 4.7 6v6.2h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9z"
+                  />
+                </svg>
+                LinkedIn (Dhivya V)
+              </a>
               <a
                 class="chip"
                 href="https://medium.com/@dhivya.writess"
@@ -1533,42 +2215,6 @@
                 </svg>
                 Medium
               </a>
-              <a
-                class="chip"
-                href="https://github.com/dhivya-1010"
-                target="_blank"
-                aria-label="GitHub"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.6-.7 1.6-.7.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"
-                  />
-                </svg>
-                GitHub
-              </a>
-              <a
-                class="chip"
-                href="https://www.linkedin.com/in/dhivya-v-085313314/"
-                target="_blank"
-                aria-label="LinkedIn"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h4v12H3zM9 8.98h3.8v1.6h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.6 4.7 6v6.2h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9z"
-                  />
-                </svg>
-                LinkedIn
-              </a>
             </div>
           </div>
         </div>
@@ -1582,19 +2228,19 @@
           </h3>
           <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px">
             <div>
-              <div class="muted" style="font-size: 0.8rem">Tech Focus</div>
+              <div class="muted" style="font-size: 0.8rem">Problem Solving</div>
               <div style="font-weight: 700; font-size: 1.2rem">
-                DSA &amp; MERN
+                3,700+ Solved
               </div>
             </div>
             <div>
-              <div class="muted" style="font-size: 0.8rem">Projects</div>
-              <div style="font-weight: 700; font-size: 1.2rem">5+</div>
+              <div class="muted" style="font-size: 0.8rem">B.E. CSE CGPA</div>
+              <div style="font-weight: 700; font-size: 1.2rem">8.63</div>
             </div>
             <div>
-              <div class="muted" style="font-size: 0.8rem">Domains</div>
+              <div class="muted" style="font-size: 0.8rem">Internships</div>
               <div style="font-weight: 700; font-size: 1.2rem">
-                Robotics • AI/ML
+                Movate &amp; RAMPeX
               </div>
             </div>
             <div>
