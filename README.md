@@ -8,6 +8,8 @@ A dark, **monochrome** portfolio with a **soft, flowing connected-line backgroun
   - Organic, gently drifting links in teal and lilac
   - Soft light travels along the lines instead of particle sparkles
   - Mouse parallax and subtle scroll-responsive movement
+- 🖼️ Project, competition, and publication photos displayed in responsive galleries
+- 📄 Current resume available for download and in-page preview
 - 🔷 **SpaceKart-inspired design**:
   - Dark theme with neon cyan (`#12E2FF`) accents
   - Full-screen hero with huge uppercase headline & outlined stroke text
@@ -16,7 +18,7 @@ A dark, **monochrome** portfolio with a **soft, flowing connected-line backgroun
   - Bold uppercase section labels
   - Accordion-style experience section
   - Neon glow drop-shadows
-- 📱 Responsive: reduced particle counts on mobile, pauses when the tab is hidden
+- 📱 Responsive: reduced network density on mobile, pauses when the tab is hidden
 - ♿ Respects `prefers-reduced-motion`
 - 🔗 Fully static & CDN-based — deployable on **GitHub Pages** with zero configuration
 
@@ -25,11 +27,12 @@ A dark, **monochrome** portfolio with a **soft, flowing connected-line backgroun
 ```
 portfolio/
 ├── index.html                  # Single-page portfolio (HTML/CSS/JS)
-├── DHIVYA V RESUME.pdf         # Resume file
+├── DHIVYA V OFFICIAL RESUME.pdf # Current resume
 ├── dhivya_portfolio_logo.jpeg  # Site icon / logo
 ├── assets/
+│   ├── images/                 # Project, achievement, and publication images
 │   └── js/
-│       └── animation.js        # Three.js neural network background animation
+│       └── animation.js        # Three.js connected-line background animation
 └── .nojekyll                   # Tells GitHub Pages not to process Jekyll
 ```
 
