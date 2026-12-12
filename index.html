@@ -428,6 +428,22 @@
         margin: 0 0 1.1rem;
         font-size: 0.96rem;
       }
+      .hero-profile-photo {
+        width: min(100%, 320px);
+        aspect-ratio: 1199 / 1312;
+        margin: 0 auto 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 20px;
+        background: var(--bg-2);
+      }
+      .hero-profile-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
       .hero-metrics {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -742,6 +758,18 @@
         object-fit: contain;
         background: #fff;
       }
+      #writing .media-gallery {
+        height: clamp(320px, 40vw, 520px);
+      }
+      #writing .media-carousel__stage {
+        height: calc(100% - 34px);
+        aspect-ratio: auto;
+      }
+      #writing .media-gallery--contain img,
+      #writing .media-carousel__stage > a > img {
+        object-fit: contain;
+        background: #fff;
+      }
       .media-carousel__arrow {
         position: absolute;
         top: 50%;
@@ -1050,7 +1078,7 @@
 
       /* ---------- Contact ---------- */
       .contact-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
       }
       .social-row {
         display: flex;
@@ -1261,6 +1289,9 @@
           </div>
 
           <div class="hero-panel reveal reveal-delay-2">
+            <div class="hero-profile-photo">
+              <img src="Dhivya_V_Photo.png" alt="Dhivya V" />
+            </div>
             <div class="badge">Focus • Build • Scale</div>
             <h3>Crafting resilient intelligent systems</h3>
             <p>
@@ -1730,6 +1761,34 @@
         </p>
 
         <div class="grid achievements-grid">
+          <!-- Achievement: CodeLee 2nd Prize -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="achievement-copy">
+              <div class="org">
+                <span>Sri Eshwar College of Engineering</span>
+                <span class="date">2026</span>
+              </div>
+              <div class="badge">2nd Prize</div>
+              <h3>CodeLee Competitive Coding Achievement</h3>
+              <p class="muted">
+                Secured 2nd Prize in CodeLee, recognizing strong LeetCode problem-solving, algorithmic thinking, and competitive coding performance.
+              </p>
+            </div>
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="CodeLee award and poster">
+              <a href="assets/images/CodeLee_poster.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/CodeLee_poster.png" alt="CodeLee competitive coding event poster" loading="lazy" />
+              </a>
+              <a href="assets/images/CodeLee_award.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/CodeLee_award.png" alt="CodeLee 2nd Prize award recognition" loading="lazy" />
+              </a>
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <a class="cyan" href="https://lnkd.in/p/g7rdqQXN" target="_blank" rel="noopener noreferrer">View LinkedIn Post</a>
+            </div>
+          </article>
+
           <!-- Achievement 1: Unstop Campus Champion -->
           <article class="card achievement-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
@@ -1971,7 +2030,7 @@
                 Authored a first-year milestone book that captures meaningful experiences and reflections in a limited edition.
               </p>
             </div>
-            <div class="media-gallery" role="group" aria-label="Limited Edition book and publication">
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="Limited Edition book and publication">
               <a href="assets/images/Limited_edition.png" target="_blank" rel="noopener noreferrer">
                 <img src="assets/images/Limited_edition.png" alt="Limited Edition first book publication" loading="lazy" />
               </a>
@@ -1995,7 +2054,7 @@
                 Writes technical content and shares insights through articles covering technology, engineering concepts, projects, and learning experiences.
               </p>
             </div>
-            <div class="media-gallery" role="group" aria-label="Creative writing and author recognition">
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="Creative writing and author recognition">
               <a href="assets/images/Creative_Writer_Award.png" target="_blank" rel="noopener noreferrer">
                 <img src="assets/images/Creative_Writer_Award.png" alt="Creative writer recognition" loading="lazy" />
               </a>
@@ -2022,7 +2081,7 @@
                 Recognized with the PenSmith Award for strong writing, storytelling, and written expression.
               </p>
             </div>
-            <div class="media-gallery" role="group" aria-label="PenSmith Award recognition">
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="PenSmith Award recognition">
               <a href="assets/images/Pensmith_award.png" target="_blank" rel="noopener noreferrer">
                 <img src="assets/images/Pensmith_award.png" alt="PenSmith Award certificate or recognition" loading="lazy" />
               </a>
@@ -2043,7 +2102,7 @@
                 Awarded by Ilam Tamil Mandram for contributions to Tamil literary expression and creative writing.
               </p>
             </div>
-            <div class="media-gallery" role="group" aria-label="Ilam Tamil Mandram award">
+            <div class="media-gallery media-gallery--contain" role="group" aria-label="Ilam Tamil Mandram award">
               <a href="assets/images/Ilam_tamil_Mandram_Award.png" target="_blank" rel="noopener noreferrer">
                 <img src="assets/images/Ilam_tamil_Mandram_Award.png" alt="Ilam Tamil Mandram award recognition" loading="lazy" />
               </a>
@@ -2496,38 +2555,6 @@
           </div>
         </div>
 
-        <div class="card reveal reveal-delay-2">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <div class="badge">Quick stats</div>
-          <h3 style="margin: 0.7rem 0 1rem; text-transform: uppercase">
-            At a glance
-          </h3>
-          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px">
-            <div>
-              <div class="muted" style="font-size: 0.8rem">Problem Solving</div>
-              <div style="font-weight: 700; font-size: 1.2rem">
-                3,800+ Solved
-              </div>
-            </div>
-            <div>
-              <div class="muted" style="font-size: 0.8rem">B.E. CSE CGPA</div>
-              <div style="font-weight: 700; font-size: 1.2rem">8.63</div>
-            </div>
-            <div>
-              <div class="muted" style="font-size: 0.8rem">Internships</div>
-              <div style="font-weight: 700; font-size: 1.2rem">
-                Movate &amp; RAMPeX
-              </div>
-            </div>
-            <div>
-              <div class="muted" style="font-size: 0.8rem">Location</div>
-              <div style="font-weight: 700; font-size: 1.2rem">
-                Coimbatore, India
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
