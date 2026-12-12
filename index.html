@@ -836,6 +836,33 @@
         flex-direction: column;
         justify-content: space-between;
       }
+      .platform-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .platform-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.12));
+      }
+      .platform-monogram {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        border: 1px solid rgba(0, 245, 255, 0.55);
+        border-radius: 8px;
+        background: rgba(0, 245, 255, 0.08);
+        color: var(--cyan);
+        font-family: var(--font-hero);
+        font-size: 1.15rem;
+        box-shadow: 0 0 14px rgba(0, 245, 255, 0.12);
+      }
       .coding-card .score {
         font-family: var(--font-hero);
         font-size: 2.3rem;
@@ -896,6 +923,34 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+      }
+      .cert-platform-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 2px;
+      }
+      .cert-icon {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.12));
+      }
+      .cert-monogram {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        border: 1px solid rgba(0, 245, 255, 0.55);
+        border-radius: 50%;
+        background: rgba(0, 245, 255, 0.08);
+        color: var(--cyan);
+        font-family: var(--font-hero);
+        font-size: 0.72rem;
+        box-shadow: 0 0 14px rgba(0, 245, 255, 0.12);
       }
       .cert-card h4 {
         margin: 8px 0 4px;
@@ -1104,6 +1159,7 @@
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#achievements">Achievements</a>
+          <a href="#research">Research &amp; Publications</a>
           <a href="#coding">Coding</a>
           <a href="#education">Education</a>
           <a href="#resume">Resume</a>
@@ -1134,6 +1190,7 @@
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#achievements">Achievements</a>
+          <a href="#research">Research &amp; Publications</a>
           <a href="#coding">Coding</a>
           <a href="#education">Education &amp; Certs</a>
           <a href="#resume">Resume</a>
@@ -1667,7 +1724,7 @@
           Key <span class="outline">achievements</span>
         </h2>
         <p class="reveal lead" style="max-width: 580px">
-          National hackathons, competitive recognitions, leadership, and published research.
+          National hackathons, competitive recognitions, and leadership milestones.
         </p>
 
         <div class="grid achievements-grid">
@@ -1812,7 +1869,49 @@
             </div>
           </article>
 
-          <!-- Research publication -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH & PUBLICATIONS ================= -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="sec-label reveal">Innovation &amp; Scholarship</div>
+        <h2 class="sec-title reveal">
+          Research &amp; <span class="outline">publications</span>
+        </h2>
+        <p class="reveal lead" style="max-width: 580px">
+          Intellectual property and conference publications from applied research.
+        </p>
+
+        <div class="grid achievements-grid">
+          <!-- Patent -->
+          <article class="card achievement-card reveal">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="achievement-copy">
+              <div class="org">
+                <span>Indian Patent Application</span>
+                <span class="date">2026</span>
+              </div>
+              <div class="badge">Patent Filed</div>
+              <h3>Monocular Depth Estimation for Autonomous Vehicles</h3>
+              <p class="muted">
+                Patent application for a monocular depth estimation approach that uses RGB images for autonomous vehicles, evaluated on KITTI and NYUv2 datasets.
+              </p>
+            </div>
+            <div class="media-gallery" role="group" aria-label="Conference publication photo">
+              <a href="assets/images/Patent.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Patent.png" alt="Conference publication certificate or presentation" loading="lazy" />
+              </a>
+              
+            </div>
+            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+              <span>▹ Application No. 202641106137</span>
+            </div>
+          </article>
+
+          <!-- Conference -->
           <article class="card achievement-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
@@ -1821,17 +1920,22 @@
                 <span>EAI BDCC 2026</span>
                 <span class="date">DEC 2026</span>
               </div>
-              <div class="badge">Published Research</div>
+              <div class="badge">Conference Publication</div>
               <h3>AMDSF — Space Situational Awareness</h3>
               <p class="muted">
                 Developed a multi-agent framework with five specialized agents, integrating NASA DONKI and CelesTrak data for cross-domain space situational awareness and mission analysis.
               </p>
-              <div class="media-gallery" role="group" aria-label="MSME Idea Hackathon photo">
-              <a href="assets/images/Conference.jpeg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/images/Conference.jpeg" alt="MSME Idea Hackathon 5.0 event photo" loading="lazy" />
-              </a>
             </div>
-            <div class="meta" style="margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+            <div class="media-gallery" role="group" aria-label="Conference publication photo">
+              <a href="assets/images/Conference.jpeg" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/Conference.jpeg" alt="Conference publication certificate or presentation" loading="lazy" />
+              </a>
+              <a href="assets/images/EAI_BDCC_certificate.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/EAI_BDCC_certificate.png" alt="Conference publication certificate or presentation" loading="lazy" />
+              </a>
+              <a href="assets/images/EAI_BDCC_acceptance.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/EAI_BDCC_acceptance.png" alt="Conference publication certificate or presentation" loading="lazy" />
+              </a>
             </div>
           </article>
         </div>
@@ -1855,7 +1959,10 @@
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div>
-              <div class="badge">Primary Platform</div>
+              <div class="platform-head">
+                <span class="platform-monogram" aria-label="SkillRack">S</span>
+                <div class="badge"> Skillrack </div>
+              </div>
               <div class="score">1,900+</div>
               <div class="score-sub">Problems Solved</div>
               <ul>
@@ -1874,7 +1981,10 @@
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div>
-              <div class="badge">Global Coding</div>
+              <div class="platform-head">
+                <img class="platform-icon" src="https://cdn.simpleicons.org/leetcode/FFA116" alt="LeetCode logo" />
+                <div class="badge">Leetcode</div>
+              </div>
               <div class="score">700+</div>
               <div class="score-sub">Problems Solved</div>
               <ul>
@@ -1893,7 +2003,10 @@
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div>
-              <div class="badge">Competitive Contests</div>
+              <div class="platform-head">
+                <img class="platform-icon" src="https://cdn.simpleicons.org/codechef/5B4638" alt="CodeChef logo" />
+                <div class="badge">Codechef</div>
+              </div>
               <div class="score">1,100+</div>
               <div class="score-sub">Problems Solved</div>
               <ul>
@@ -1912,7 +2025,10 @@
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div>
-              <div class="badge">Language Badges</div>
+              <div class="platform-head">
+                <img class="platform-icon" src="https://cdn.simpleicons.org/hackerrank/00EA64" alt="HackerRank logo" />
+                <div class="badge">Hackerrank</div>
+              </div>
               <div class="score">5★ SQL</div>
               <div class="score-sub">Advanced Badges</div>
               <ul>
@@ -1931,7 +2047,10 @@
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
             <div>
-              <div class="badge">Speed &amp; Accuracy</div>
+              <div class="platform-head">
+                <img class="platform-icon" src="https://cdn.simpleicons.org/codeforces/1F8ACB" alt="Codeforces logo" />
+                <div class="badge">Codeforces</div>
+              </div>
               <div class="score">100+</div>
               <div class="score-sub">Problems Solved</div>
               <ul>
@@ -2012,7 +2131,10 @@
           <article class="card cert-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Cloud Credential</div>
+            <div class="cert-platform-head">
+              <img class="cert-icon" src="https://cdn.simpleicons.org/amazonwebservices/FF9900" alt="Amazon Web Services logo" />
+              <div class="badge">Cloud Credential</div>
+            </div>
             <h4>AWS Certified Cloud Practitioner</h4>
             <div class="issuer">Amazon Web Services (Foundational)</div>
             <div class="date">OCT 2026 · <a class="cyan" href="https://www.credly.com/badges/7117d14a-633d-494c-abca-f03d43fdea4a/public_url" target="_blank" rel="noopener noreferrer">Verify</a></div>
@@ -2024,7 +2146,10 @@
           <article class="card cert-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">DevOps &amp; Git</div>
+            <div class="cert-platform-head">
+              <img class="cert-icon" src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub logo" />
+              <div class="badge">DevOps &amp; Git</div>
+            </div>
             <h4>GitHub Foundations</h4>
             <div class="issuer">GitHub</div>
             <div class="date">NOV 2026 · <a class="cyan" href="https://www.credly.com/badges/6846d295-d592-4507-bb49-edb39a961f7e/public_url" target="_blank" rel="noopener noreferrer">Verify</a></div>
@@ -2036,7 +2161,10 @@
           <article class="card cert-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Database Systems</div>
+            <div class="cert-platform-head">
+              <img class="cert-icon" src="https://cdn.simpleicons.org/hackerrank/00EA64" alt="HackerRank logo" />
+              <div class="badge">Database Systems</div>
+            </div>
             <h4>SQL (Intermediate)</h4>
             <div class="issuer">HackerRank</div>
             <div class="date">MAY 2025 · <a class="cyan" href="https://www.hackerrank.com/certificates/5cf6fbce6925" target="_blank" rel="noopener noreferrer">Verify</a></div>
@@ -2045,7 +2173,10 @@
           <article class="card cert-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Language Qualification</div>
+            <div class="cert-platform-head">
+              <span class="cert-monogram" aria-label="Cambridge University">CU</span>
+              <div class="badge">Language Qualification</div>
+            </div>
             <h4>Linguaskills — B2</h4>
             <div class="issuer">Cambridge University</div>
             <div class="date">JUL 2026</div>
@@ -2054,7 +2185,10 @@
           <article class="card cert-card reveal">
             <span class="corner tl"></span><span class="corner tr"></span>
             <span class="corner bl"></span><span class="corner br"></span>
-            <div class="badge">Leadership Program</div>
+            <div class="cert-platform-head">
+              <span class="cert-monogram" aria-label="Aspire Institute">A</span>
+              <div class="badge">Leadership Program</div>
+            </div>
             <h4>Aspire Leaders Program — Cohort 4</h4>
             <div class="issuer">Aspire Institute</div>
             <div class="date">DEC 2026</div>
